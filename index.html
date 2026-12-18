@@ -687,6 +687,339 @@
       margin-top: 14px;
     }
 
+    /* Diszkrét stratégia gomb a beállítások jobb alján */
+    .setup-footer-discreet {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .btn-discreet {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 4px 9px;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-discreet:hover {
+      color: var(--muted);
+      background: #f8fafc;
+      border-color: var(--border);
+    }
+
+    /* Stratégia képernyő */
+    .strat-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .strat-kpi {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: #fafcff;
+    }
+
+    .strat-kpi-ok { background: #f0fdf4; border-color: var(--success-border); }
+    .strat-kpi-bad { background: #fef2f2; border-color: var(--danger-border); }
+    .strat-kpi-accent { background: var(--primary-soft); border-color: #bfdbfe; }
+
+    .strat-kpi-val {
+      font-size: 1.2rem;
+      font-weight: 850;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .strat-kpi-ok .strat-kpi-val { color: var(--success); }
+    .strat-kpi-bad .strat-kpi-val { color: var(--danger); }
+    .strat-kpi-accent .strat-kpi-val { color: var(--primary); }
+
+    .strat-kpi-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .strat-section {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .strat-section h2 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .strat-section h3 {
+      font-size: 0.98rem;
+      font-weight: 750;
+      margin: 0 0 8px;
+    }
+
+    .strat-intro {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 14px;
+    }
+
+    .strat-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .strat-steps {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .strat-step {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fff;
+    }
+
+    .strat-step.step-ok { border-left-color: var(--success); background: #fcfffd; }
+    .strat-step.step-bad { border-left-color: var(--danger); background: #fffcfc; }
+
+    .strat-step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .strat-step p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .strat-step code,
+    .strat-panel code,
+    .strat-mini-card code {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.84em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .strat-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .strat-tag.tag-ok { background: var(--success-bg); color: var(--success); }
+    .strat-tag.tag-bad { background: var(--danger-bg); color: var(--danger); }
+
+    .strat-callout {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: #1e3a8a;
+      font-size: 0.92rem;
+    }
+
+    .strat-bars {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .strat-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+    }
+
+    .strat-bar-meta small { color: var(--muted); }
+
+    .strat-bar-track {
+      display: flex;
+      height: 11px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+
+    .strat-bar-ok { background: #16a34a; height: 100%; }
+    .strat-bar-bad { background: #dc2626; height: 100%; }
+
+    .strat-panel {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fff;
+    }
+
+    .strat-panel.panel-ok { border-top: 3px solid var(--success); }
+    .strat-panel.panel-bad { border-top: 3px solid var(--danger); }
+
+    .strat-signal-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+
+    .strat-signal-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.87rem;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .strat-signal-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .strat-signal-list strong { white-space: nowrap; }
+    .strat-panel.panel-ok .strat-signal-list strong { color: var(--success); }
+    .strat-panel.panel-bad .strat-signal-list strong { color: var(--danger); }
+    .strat-signal-list small { color: var(--muted); font-weight: 500; }
+
+    .strat-details {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #fafcff;
+      font-size: 0.88rem;
+    }
+
+    .strat-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      user-select: none;
+    }
+
+    .strat-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .strat-list li { margin-bottom: 5px; }
+    .strat-list strong { color: var(--text); }
+
+    .strat-cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .strat-mini-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fafcff;
+    }
+
+    .strat-mini-card p {
+      margin: 0 0 8px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .strat-chip-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .strat-chip-cloud span {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.8rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .strat-topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .strat-topic-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.86rem;
+    }
+
+    .strat-topic-chip strong { color: var(--primary); white-space: nowrap; }
+
+    .strat-quirk-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .strat-quirk-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.89rem;
+    }
+
+    .strat-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    @media (max-width: 680px) {
+      .strat-two-col, .strat-cards-2, .strat-topic-grid { grid-template-columns: 1fr; }
+      .strat-kpi-grid { grid-template-columns: 1fr 1fr; }
+    }
+
     @media (max-width: 600px) {
       .card { padding: 20px 16px; }
       .answer-grid { grid-template-columns: 1fr; }
@@ -757,6 +1090,12 @@
       <div class="pool-status">
         <span id="seenInfo"></span>
         <button id="resetSeenBtn" class="btn-link" type="button">Helyesen megválaszoltak nullázása</button>
+      </div>
+
+      <div class="setup-footer-discreet">
+        <button id="openStrategyBtn" class="btn-discreet" type="button" title="Adatalapú vizsgastratégia és kérdésbank-elemzés">
+          Stratégia
+        </button>
       </div>
     </section>
 
@@ -872,6 +1211,361 @@
         </div>
       </div>
       <div class="review-list" id="reviewList"></div>
+    </section>
+
+    <!-- STRATEGY SCREEN -->
+    <section id="strategyScreen" class="card hidden">
+      <div class="exam-topbar">
+        <span class="pill">Vizsgastratégia • 654 szűrt kérdés elemzése</span>
+        <button id="backFromStrategyTopBtn" class="btn-link" type="button">← Vissza a beállításokhoz</button>
+      </div>
+
+      <h1>VIR Vizsgastratégia &amp; Mintázatelemzés</h1>
+      <p class="subtitle">
+        A teljes <strong>654 kérdéses</strong> szűrt kérdésbank statisztikai, szerkezeti és tartalmi elemzése.
+        Segít kitalálni a választ bizonytalan helyzetben, és megadja a legjobb döntést teljes sötétben is.
+      </p>
+
+      <!-- 4 kulcsmutató -->
+      <div class="strat-kpi-grid">
+        <div class="strat-kpi">
+          <div class="strat-kpi-val">57,3% / 42,7%</div>
+          <div class="strat-kpi-lbl">Alapeloszlás: <strong>375 Igaz</strong> vs. <strong>279 Hamis</strong></div>
+        </div>
+        <div class="strat-kpi strat-kpi-ok">
+          <div class="strat-kpi-val">90,6% Igaz</div>
+          <div class="strat-kpi-lbl">Ha a kérdés <strong>140+ karakter</strong> (106 / 117)</div>
+        </div>
+        <div class="strat-kpi strat-kpi-bad">
+          <div class="strat-kpi-val">100% Hamis</div>
+          <div class="strat-kpi-lbl"><strong>„kizárólag”</strong> (11/11), <strong>„mindig”*</strong> (7/7), <strong>„elhanyagolható”</strong> (3/3)</div>
+        </div>
+        <div class="strat-kpi strat-kpi-accent">
+          <div class="strat-kpi-val">71,1% vakon</div>
+          <div class="strat-kpi-lbl">Az 5 lépéses szabályfa pontossága (465 / 654) — +6 ponttal ~83%</div>
+        </div>
+      </div>
+
+      <!-- 1. Vészhelyzeti döntési fa -->
+      <div class="strat-section">
+        <h2>1. Vészhelyzeti döntési fa — ha nem tudod a választ</h2>
+        <p class="strat-intro">
+          Sorrendben haladj végig az alábbi 5 szűrőn. Ez az egyszerű szabályfa <strong>nulla tárgyi tudással</strong>
+          is <strong>465 / 654 = 71,1%</strong>-ot ér el a teljes kérdésbankon:
+        </p>
+
+        <ol class="strat-steps">
+          <li class="strat-step step-bad">
+            <div class="strat-step-head">
+              <strong>1. Abszolút / túlzó kulcsszó szerepel benne?</strong>
+              <span class="strat-tag tag-bad">→ HAMIS (83–100%)</span>
+            </div>
+            <p>
+              Ha látod a <code>kizárólag</code> (100% Hamis), önálló <code>mindig</code> (ha nem <em>„nem mindig”</em>: 100% Hamis),
+              <code>elhanyagolható</code> (100% Hamis), <code>előnye, hogy</code> (100% Hamis), <code>szinte csak</code> (100% Hamis)
+              vagy korlátozó <code>csak</code> (ha nem <em>„nem csak”</em>: 70,8% Hamis) szavakat → szinte biztosan <strong>HAMIS</strong>.
+            </p>
+          </li>
+
+          <li class="strat-step step-ok">
+            <div class="strat-step-head">
+              <strong>2. Hosszú (135+ kar, ~2+ sor) vagy strukturált/árnyalt definíció?</strong>
+              <span class="strat-tag tag-ok">→ IGAZ (91,2%)</span>
+            </div>
+            <p>
+              Ha van benne gondolatjel (<code>–</code>), kettőspont (<code>:</code>), <code>például</code> / <code>pl.</code>,
+              több elemű felsorolás (2+ vessző), vagy <em>árnyaló tagadás</em> (<code>nem csak</code>, <code>nem azonos</code>,
+              <code>nem minden</code>, <code>nem feltétlenül</code>, <code>nem kell minden</code>), esetleg 2+ soros pontos definíció
+              → <strong>91,2% eséllyel IGAZ</strong> (165 / 181).
+            </p>
+          </li>
+
+          <li class="strat-step step-bad">
+            <div class="strat-step-head">
+              <strong>3. Kategorikus, tiltó tagadás szerepel benne?</strong>
+              <span class="strat-tag tag-bad">→ HAMIS (88,5–100%)</span>
+            </div>
+            <p>
+              Ha mereven tagad egy alapállítást: <code>nem szükséges</code>, <code>nem követelmény</code>, <code>nem tartoznak</code>,
+              <code>nem jellemző</code>, <code>nem rendelkeznek</code>, <code>nem rendezhetők</code>, <code>nem szabályozzák</code>,
+              <code>nem alkalmaznak</code>, <code>nem olvasásra</code> → a fennmaradó kérdéseken <strong>20 / 20 = 100% HAMIS</strong>!
+            </p>
+          </li>
+
+          <li class="strat-step step-bad">
+            <div class="strat-step-head">
+              <strong>4. Teljes sötétben vagy, és RÖVID a mondat (&lt; ~100 karakter, kb. 1 sor)?</strong>
+              <span class="strat-tag tag-bad">→ HAMIS (~59–60%)</span>
+            </div>
+            <p>
+              A semleges, 1 soros rövid állítások többsége <strong>HAMIS</strong> (az összes 100 karakter alatti kérdés
+              <strong>60,1%</strong>-a Hamis; a fenti szűrők után maradó rövid mondatok <strong>58,5%</strong>-a Hamis).
+            </p>
+          </li>
+
+          <li class="strat-step step-ok">
+            <div class="strat-step-head">
+              <strong>5. Teljes sötétben vagy, és KÖZEPES / HOSSZÚ a mondat (≥ 100 karakter, 1,5+ sor)?</strong>
+              <span class="strat-tag tag-ok">→ IGAZ (~64–91%)</span>
+            </div>
+            <p>
+              Ha nincs benne piros zászlós csapdaszó és a mondat közepes vagy hosszú, nyomj <strong>IGAZ</strong>-ra!
+              (100–139 karakternél <strong>67,9%</strong>, 140+ karakternél <strong>90,6%</strong> az Igaz arány.)
+            </p>
+          </li>
+        </ol>
+
+        <div class="strat-callout">
+          <strong>Ökölszabály, ha egyáltalán nem tudsz rájönni, mire nyomj:</strong>
+          Ne vakon nyomj mindenre Igazat (az csak 57,3%) — <strong>nézd meg a mondat hosszát!</strong>
+          Rövid (~1 sor) és gyanús/egyszerű → <strong>HAMIS</strong>; hosszabb (1,5–2+ sor), pontoskodó, példás/kettőspontos → <strong>IGAZ</strong>.
+          Ha tényleg teljesen határeset és semmi kapaszkodó nincs, az alaparány az <strong>IGAZ</strong> felé billen (57,3%).
+        </div>
+      </div>
+
+      <!-- 2. Hossz-összefüggés -->
+      <div class="strat-section">
+        <h2>2. A mondathossz hatása (legerősebb statisztikai összefüggés)</h2>
+        <p class="strat-intro">
+          Az <strong>Igaz</strong> állítások átlagosan <strong>118,1 karakter</strong> hosszúak, a <strong>Hamis</strong> állítások
+          csak <strong>88,3 karakter</strong> (+30 karakter különbség!). Ennek oka, hogy az Igaz kártyák gyakran tanári diákról
+          származó pontos definíciók, míg a Hamisak rövidre vágott, leegyszerűsített vagy megfordított csapdamondatok.
+        </p>
+
+        <div class="strat-bars">
+          <div class="strat-bar-row">
+            <div class="strat-bar-meta"><span>&lt; 60 karakter <small>(64 db)</small></span><strong>40,6% Igaz / 59,4% Hamis</strong></div>
+            <div class="strat-bar-track"><div class="strat-bar-ok" style="width: 40.6%"></div><div class="strat-bar-bad" style="width: 59.4%"></div></div>
+          </div>
+          <div class="strat-bar-row">
+            <div class="strat-bar-meta"><span>60–99 karakter <small>(277 db)</small></span><strong>39,7% Igaz / 60,3% Hamis</strong></div>
+            <div class="strat-bar-track"><div class="strat-bar-ok" style="width: 39.7%"></div><div class="strat-bar-bad" style="width: 60.3%"></div></div>
+          </div>
+          <div class="strat-bar-row">
+            <div class="strat-bar-meta"><span>100–139 karakter <small>(196 db)</small></span><strong>67,9% Igaz / 32,1% Hamis</strong></div>
+            <div class="strat-bar-track"><div class="strat-bar-ok" style="width: 67.9%"></div><div class="strat-bar-bad" style="width: 32.1%"></div></div>
+          </div>
+          <div class="strat-bar-row">
+            <div class="strat-bar-meta"><span>140–179 karakter <small>(83 db)</small></span><strong>91,6% Igaz / 8,4% Hamis</strong></div>
+            <div class="strat-bar-track"><div class="strat-bar-ok" style="width: 91.6%"></div><div class="strat-bar-bad" style="width: 8.4%"></div></div>
+          </div>
+          <div class="strat-bar-row">
+            <div class="strat-bar-meta"><span>180+ karakter <small>(34 db)</small></span><strong>88,2% Igaz / 11,8% Hamis</strong></div>
+            <div class="strat-bar-track"><div class="strat-bar-ok" style="width: 88.2%"></div><div class="strat-bar-bad" style="width: 11.8%"></div></div>
+          </div>
+        </div>
+
+        <details class="strat-details">
+          <summary>A 11 ritka kivétel: 140+ karakteres, mégis HAMIS kérdések (érdemes átfutni)</summary>
+          <ul class="strat-list">
+            <li><strong>Átfúrás (drill across)</strong> definíciója valójában a <em>keresztülfúrásé (drill through)</em> — fogalomcsere!</li>
+            <li><strong>Folyamattesztelés</strong> definíciója valójában a <em>teljesítménytesztelésé</em> (nagy terhelés melletti válaszidők).</li>
+            <li><strong>Dobozos szoftver</strong> = „CD-n, DVD-n, Blu-ray lemezen árulják” — szándékos szó szerinti félreértelmezés.</li>
+            <li><strong>Adat</strong> = „információk jelentése, egyéni/vállalati értelmezése (például...)” — fordítva van (adat ↔ információ).</li>
+            <li><strong>OLTP</strong> = „kevés felhasználó, olvasásra optimalizált” — fordítva van (az az OLAP!).</li>
+            <li><strong>Operatív rendszerek</strong> lényege = „helyzetértékelés, megértés” — az a vezetői/BI rendszerek feladata.</li>
+            <li><strong>Szigetszerű megoldások</strong> = „nem tartalmaznak EDI szabványt” — nem ettől szigetszerű.</li>
+            <li><strong>ERP rendszereket</strong> „nem szükséges testre szabni” — kategorikus tagadás csapda.</li>
+            <li><strong>Vastagkliens</strong> „szinte csak előnye van” — abszolút túlzás csapda.</li>
+            <li><strong>Minden réteg transzparens</strong> minden másik réteg számára — csak a közvetlen szomszédjával kommunikál!</li>
+            <li><strong>Purchasing info records</strong> = „BOM (darabjegyzék) + routing (műveletterv)” — az gyártási (PP), nem beszerzési (MM) törzsadat.</li>
+          </ul>
+        </details>
+      </div>
+
+      <!-- 3. Igaz-mágnesek vs Hamis-mágnesek -->
+      <div class="strat-section">
+        <h2>3. Szerkezeti és nyelvi jelek: „Igaz-mágnesek” vs. „Hamis-mágnesek”</h2>
+        <div class="strat-two-col">
+          <div class="strat-panel panel-ok">
+            <h3>Erős IGAZ-jelek</h3>
+            <ul class="strat-signal-list">
+              <li><span>Gondolatjel (<code>–</code>) a mondatban</span><strong>100% <small>(11/11)</small></strong></li>
+              <li><span><code>például</code> / <code>pl.</code></span><strong>93,8% <small>(15/16)</small></strong></li>
+              <li><span>Kettőspont (<code>:</code>) magyarázat/lista</span><strong>90,6% <small>(48/53)</small></strong></li>
+              <li><span><code>illetve</code> / <code>valamint</code></span><strong>87,5% <small>(7/8)</small></strong></li>
+              <li><span>2 vagy több vessző (felsorolás)</span><strong>85,4% <small>(105/123)</small></strong></li>
+              <li><span>Árnyaló tagadás (<code>nem csak</code>, <code>nem azonos</code>, <code>nem minden</code>)</span><strong>~85–100%</strong></li>
+              <li><span>Óvatos megfogalmazás (<code>lehet</code>, <code>lehetővé teszi</code>)</span><strong>78,3% <small>(18/23)</small></strong></li>
+              <li><span>Zárójeles pontosítás <code>(...)</code></span><strong>71,8% <small>(102/142)</small></strong></li>
+            </ul>
+          </div>
+
+          <div class="strat-panel panel-bad">
+            <h3>Erős HAMIS-jelek</h3>
+            <ul class="strat-signal-list">
+              <li><span><code>kizárólag</code></span><strong>100% <small>(11/11)</small></strong></li>
+              <li><span>Önálló <code>mindig</code> (ha nem <em>„nem mindig”</em>)</span><strong>100% <small>(7/7)</small></strong></li>
+              <li><span><code>elhanyagolható</code></span><strong>100% <small>(3/3)</small></strong></li>
+              <li><span><code>előnye, hogy</code> (hátrány/hamis állítás)</span><strong>100% <small>(3/3)</small></strong></li>
+              <li><span><code>szinte csak</code></span><strong>100% <small>(1/1)</small></strong></li>
+              <li><span>Kategorikus tagadás (<code>nem szükséges</code>, <code>nem követelmény</code>, <code>nem tartoznak</code>, <code>nem jellemző</code>…)</span><strong>88,5% <small>(23/26)</small></strong></li>
+              <li><span>Korlátozó <code>csak</code> (ha nem <em>„nem csak”</em>)</span><strong>70,8% <small>(17/24)</small></strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="strat-details">
+          <summary>A 7 kivétel, amikor a korlátozó „csak” mégis IGAZ (megjegyzendő szigorú szabályok)</summary>
+          <ul class="strat-list">
+            <li>Pivot művelet <strong>csak</strong> a megjelenítést érinti (a kocka adatait nem módosítja).</li>
+            <li>Alapadat <strong>csak</strong> a megjelenési formájában változik / átalakításnál.</li>
+            <li>Utasítások egységessége elv: egy beosztottnak <strong>csak</strong> egy fölérendeltje van.</li>
+            <li>SAP: egy értékesítési szervezet (Sales Org) <strong>csak</strong> egy vállalati kódhoz (Company Code) tartozhat.</li>
+            <li>SAP: <strong>csak</strong> az anyagtörzsben szereplő termék értékesíthető.</li>
+            <li>GIGO elv: rossz bemeneti adatokból <strong>csak</strong> rossz kimenet keletkezhet.</li>
+            <li>Rétegzett architektúra: egy réteg <strong>csak</strong> a közvetlen szomszédos réteggel kommunikál.</li>
+          </ul>
+        </details>
+
+        <details class="strat-details">
+          <summary>Az 5 kivétel, amikor a kettőspont (:) mégis HAMIS</summary>
+          <ul class="strat-list">
+            <li>IR kategóriái <em>egymást kizárják</em>: egy rendszer csak egyetlen kategóriába tartozhat (abszolút + „csak”!).</li>
+            <li>SAP leggyakoribb moduljai: <em>Adatbázis, alapprogram</em>, MM, PP (az adatbázis nem SAP modul).</li>
+            <li>Lineáris szervezetnél: egyszerű kapcsolatok, <em>magas költségek</em> (valójában alacsony költségű).</li>
+            <li>Környezeti tényezők: sokféleség, <em>vertikalitás</em>, összetettség (a vertikalitás kakukktojás).</li>
+            <li>Tagi jellemzők: <em>tartósság, újdonságtartalom</em> (ezek nem tagi jellemzők).</li>
+          </ul>
+        </details>
+      </div>
+
+      <!-- 4. Tartalmi rájövés -->
+      <div class="strat-section">
+        <h2>4. Hogyan jöjj rá tartalmilag? (Kérdéskészítői csapda-minták)</h2>
+        <div class="strat-cards-2">
+          <div class="strat-mini-card">
+            <h3>A) Fogalompárok felcserélése</h3>
+            <p>A Hamis kérdések legnagyobb része két rokon fogalom definícióját cseréli fel. Ha bármelyiket látod, ellenőrizd, nem a párját írja-e le:</p>
+            <div class="strat-chip-cloud">
+              <span>OLAP ↔ OLTP</span>
+              <span>RTO (idő) ↔ RPO (adatvesztés)</span>
+              <span>Slice ↔ Dice</span>
+              <span>Drill-down ↔ Roll-up</span>
+              <span>Drill-through ↔ Drill-across</span>
+              <span>Layer (réteg) ↔ Tier (szint)</span>
+              <span>Osztályozás ↔ Klaszterezés</span>
+              <span>Vastag ↔ Vékonykliens</span>
+              <span>Horizontális ↔ Vertikális</span>
+              <span>Adat ↔ Információ</span>
+              <span>DRP ↔ BCP</span>
+              <span>Strukturális ↔ Technokratikus ↔ Személyorientált</span>
+            </div>
+          </div>
+
+          <div class="strat-mini-card">
+            <h3>B) Szolgáltató- és évszám-cserék</h3>
+            <p>Rövid, számszerű vagy cégneves állításoknál nagyon gyakori a csere — ezeket érdemes tisztán tudni:</p>
+            <ul class="strat-list">
+              <li><strong>Microsoft Azure</strong> (nem Google, nem SAP)</li>
+              <li><strong>Amazon AWS</strong> (nem Google)</li>
+              <li><strong>SAP</strong>: <strong>1972</strong>-ben, volt <strong>IBM</strong>-esek alapították, ügyfeleinek kb. <strong>80%</strong>-a KKV (nem 1989 / Microsoft / 20%)</li>
+              <li><strong>ASP</strong> (Application Service Provider): <strong>1990-es évek</strong> (nem 1970-es évek)</li>
+            </ul>
+          </div>
+
+          <div class="strat-mini-card">
+            <h3>C) Kétféle tagadás: „nem csak” vs. „nem szükséges”</h3>
+            <p>Ne ijedj meg automatikusan a „nem” szótól! Figyeld a szerepét:</p>
+            <ul class="strat-list">
+              <li><strong>Árnyaló tagadás</strong> (<code>nem csak</code>, <code>nem azonos</code>, <code>nem minden</code>, <code>nem feltétlenül</code>, <code>nem egymást kizáró</code>) → <strong>IGAZ</strong> (pontosít, finomít).</li>
+              <li><strong>Kategorikus tagadás</strong> (<code>nem szükséges</code>, <code>nem követelmény</code>, <code>nem tartoznak</code>, <code>nem jellemző</code>, <code>nem szabályozzák</code>) → <strong>HAMIS</strong> (88–100%).</li>
+            </ul>
+          </div>
+
+          <div class="strat-mini-card">
+            <h3>D) Józan ész &amp; „Előny ↔ Hátrány” csere</h3>
+            <p>Több Hamis kérdés szándékosan abszurd vagy megfordítja az előnyt és a hátrányt:</p>
+            <ul class="strat-list">
+              <li>Ha egy egyértelmű hátrányt nevez <strong>„előnynek”</strong> (<code>előnye, hogy</code>) → <strong>HAMIS</strong> (3/3).</li>
+              <li>Ha egy valós üzleti kockázatot/költséget <strong>„elhanyagolhatónak”</strong> mond → <strong>HAMIS</strong> (3/3).</li>
+              <li>Ha egy szabvány/rendszer célját teljesen megtagadja (<em>„nem célozzák”</em>, <em>„nem javítják”</em>) → <strong>HAMIS</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Témakörök eloszlása -->
+      <div class="strat-section">
+        <h2>5. Témakörök szerinti Igaz-arány</h2>
+        <p class="strat-intro">
+          Minden témakör <strong>50% és 66%</strong> között mozog — tehát nincs „mindig hamis” témakör. A <strong>mondatszerkezet és a hossz</strong> sokkal megbízhatóbb iránytű, mint maga a téma.
+        </p>
+        <div class="strat-topic-grid">
+          <div class="strat-topic-chip"><span>BC / DRP / RTO / RPO (35)</span><strong>65,7% Igaz</strong></div>
+          <div class="strat-topic-chip"><span>Szervezettan (59)</span><strong>61,0% Igaz</strong></div>
+          <div class="strat-topic-chip"><span>Architektúra / Kliens / SOA (88)</span><strong>59,1% Igaz</strong></div>
+          <div class="strat-topic-chip"><span>IR típusok: TPS/MIS/DSS/B2X (82)</span><strong>58,5% Igaz</strong></div>
+          <div class="strat-topic-chip"><span>Felhő: IaaS / PaaS / SaaS (57)</span><strong>57,9% Igaz</strong></div>
+          <div class="strat-topic-chip"><span>ERP / SAP elmélet / EAI / EDI (93)</span><strong>57,0% Igaz</strong></div>
+          <div class="strat-topic-chip"><span>SAP gyakorlati: MM/SD/PP/CO (32)</span><strong>56,3% Igaz</strong></div>
+          <div class="strat-topic-chip"><span>BI / OLAP / OLTP / Adatbányászat (93)</span><strong>55,9% Igaz</strong></div>
+          <div class="strat-topic-chip"><span>Adatminőség / Szabvány / Hiba (68)</span><strong>54,4% Igaz</strong></div>
+          <div class="strat-topic-chip"><span>Gamifikáció (12)</span><strong>50,0% Igaz</strong></div>
+        </div>
+      </div>
+
+      <!-- 6. Furcsa vizsgabankos Igaz tételek -->
+      <div class="strat-section">
+        <h2>6. Ellen-intuitív „vizsgabankos” tételek (érdemes bemagolni)</h2>
+        <p class="strat-intro">
+          Ezeknél a kártyáknál a logika vagy az ipari gyakorlat mást súgna, de a vizsgabankban ez a hivatalos kulcs:
+        </p>
+        <ul class="strat-quirk-list">
+          <li>
+            <span class="strat-tag tag-ok">IGAZ</span>
+            <span>A hibakiszűrés ráfordításigénye és a pontosság között egyenes arányosság van.</span>
+          </li>
+          <li>
+            <span class="strat-tag tag-ok">IGAZ</span>
+            <span>Karakteres adatokkal semmiféle művelet nem végezhető, maximum rendezni tudjuk őket (pl. ABC).</span>
+          </li>
+          <li>
+            <span class="strat-tag tag-ok">IGAZ</span>
+            <span>OLAP-rendszerekben a nyílt interneten vagy bérelt vonali hálózaton online módon történik az adatok egyfajta valós idejű feldolgozása.</span>
+          </li>
+          <li>
+            <span class="strat-tag tag-ok">IGAZ</span>
+            <span>Egy virtuális gép formájában elérhető hardver és operációs rendszer szolgáltatás infrastruktúraszolgáltatásnak (IaaS) tekinthető.</span>
+          </li>
+          <li>
+            <span class="strat-tag tag-ok">IGAZ</span>
+            <span>A hazai informatikai hálózat váltóáramról megy.</span>
+          </li>
+          <li>
+            <span class="strat-tag tag-bad">HAMIS</span>
+            <span>Az adatminőség adatonként adható meg, és <strong>csak</strong> egy adott célra való alkalmasságot jelent. <em>(A „csak” nélkül viszont IGAZ!)</em></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 7. Idő- és ponttaktika -->
+      <div class="strat-section">
+        <h2>7. Idő- és ponttaktika éles vizsgán (25 perc / 50 kérdés)</h2>
+        <div class="strat-cards-2">
+          <div class="strat-mini-card">
+            <h3>Tempó: átlag 30 mp / kérdés</h3>
+            <ul class="strat-list">
+              <li>Nincs visszalépés: ne égj le egyetlen bizonytalan kérdésen 1,5–2 percet!</li>
+              <li><strong>40–45 másodperc</strong> után futtasd le az 5 lépéses döntési fát, dönts, és lépj tovább.</li>
+              <li>Ellenőrzőpontok: <strong>12:30</strong>-nál legyél kb. a <strong>25. kérdésnél</strong>; <strong>5:00</strong>-nál kb. a <strong>40.-nél</strong>.</li>
+            </ul>
+          </div>
+          <div class="strat-mini-card">
+            <h3>Mennyi kell +6 plusz ponttal?</h3>
+            <ul class="strat-list">
+              <li><strong>Elégséges (2 – 70%):</strong> min. <strong>29 / 50</strong> helyes (21 hiba belefér!)</li>
+              <li><strong>Közepes (3 – 78%):</strong> min. <strong>33 / 50</strong> helyes (17 hiba belefér)</li>
+              <li><strong>Jó (4 – 86%):</strong> min. <strong>37 / 50</strong> helyes (13 hiba belefér)</li>
+              <li><strong>Jeles (5 – 93%):</strong> min. <strong>41 / 50</strong> helyes (9 hiba belefér)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="strat-footer">
+        <button id="backFromStrategyBottomBtn" class="btn btn-secondary" type="button">← Vissza a beállításokhoz</button>
+      </div>
     </section>
 
   </div>
@@ -1560,6 +2254,7 @@
     const setupScreen = document.getElementById("setupScreen");
     const examScreen = document.getElementById("examScreen");
     const resultScreen = document.getElementById("resultScreen");
+    const strategyScreen = document.getElementById("strategyScreen");
 
     const totalBankCountEl = document.getElementById("totalBankCount");
     const instantFeedbackCheckbox = document.getElementById("instantFeedbackCheckbox");
@@ -1571,6 +2266,9 @@
     const seenInfoEl = document.getElementById("seenInfo");
     const resetSeenBtn = document.getElementById("resetSeenBtn");
     const startExamBtn = document.getElementById("startExamBtn");
+    const openStrategyBtn = document.getElementById("openStrategyBtn");
+    const backFromStrategyTopBtn = document.getElementById("backFromStrategyTopBtn");
+    const backFromStrategyBottomBtn = document.getElementById("backFromStrategyBottomBtn");
 
     const timerPill = document.getElementById("timerPill");
     const modeBadge = document.getElementById("modeBadge");
@@ -1786,6 +2484,7 @@
       setupScreen.classList.add("hidden");
       examScreen.classList.add("hidden");
       resultScreen.classList.add("hidden");
+      strategyScreen.classList.add("hidden");
       screen.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2074,6 +2773,10 @@
       updateSeenInfo();
     });
 
+    openStrategyBtn.addEventListener("click", () => showScreen(strategyScreen));
+    backFromStrategyTopBtn.addEventListener("click", () => showScreen(setupScreen));
+    backFromStrategyBottomBtn.addEventListener("click", () => showScreen(setupScreen));
+
     btnIgaz.addEventListener("click", () => selectAnswer("Igaz"));
     btnHamis.addEventListener("click", () => selectAnswer("Hamis"));
     nextBtn.addEventListener("click", goNext);
@@ -2088,6 +2791,11 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      if (!strategyScreen.classList.contains("hidden") && e.key === "Escape") {
+        e.preventDefault();
+        showScreen(setupScreen);
+        return;
+      }
       if (examScreen.classList.contains("hidden") || examFinished) return;
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
 
