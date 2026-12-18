@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIR Gyakorló Vizsga</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #182032;
+      --muted: #5c677d;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --warn-border: #fcd34d;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 0.98rem;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Setup Screen */
+    .settings-grid {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .setting-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: #fafcff;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .setting-title {
+      font-weight: 650;
+      font-size: 1rem;
+      display: block;
+    }
+
+    .setting-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .bonus-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bonus-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .bonus-buttons {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .bonus-btn {
+      padding: 10px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bonus-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .bonus-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .thresholds-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      background: #f8fafc;
+    }
+
+    .thresholds-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .thresholds-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .th-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .th-item strong { display: block; font-size: 0.94rem; }
+    .th-item span { color: var(--muted); font-size: 0.82rem; }
+
+    .pool-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) { background: #f1f5f9; }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--primary);
+      padding: 4px 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-link:hover { text-decoration: underline; }
+
+    .btn-full { width: 100%; }
+
+    /* Exam Screen */
+    .exam-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 650;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .pill-muted {
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: #eef2ff;
+      color: #1e3a8a;
+      border: 1px solid #c7d2fe;
+      transition: all 0.2s ease;
+    }
+
+    .timer-pill.timer-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .timer-pill.timer-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .progress-wrap {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .question-num {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1.24rem;
+      font-weight: 650;
+      line-height: 1.48;
+      margin: 0 0 24px;
+      min-height: 76px;
+    }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .ans-btn {
+      padding: 18px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 1.12rem;
+      font-weight: 750;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .ans-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .ans-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .ans-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .ans-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .ans-btn:disabled {
+      cursor: default;
+    }
+
+    .kbd {
+      font-size: 0.76rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: #f8fafc;
+      font-weight: 600;
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .feedback-box.bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-map-wrap {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .q-map-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .q-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+    }
+
+    .q-dot {
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .q-dot.current { border: 2px solid var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .q-dot.answered { background: #e0e7ff; border-color: #a5b4fc; color: #3730a3; }
+    .q-dot.dot-ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .q-dot.dot-bad { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+    /* Results Screen */
+    .timeout-notice {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 650;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .grade-banner {
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 22px;
+      border: 2px solid transparent;
+    }
+
+    .grade-pass {
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border-color: var(--success-border);
+    }
+
+    .grade-fail {
+      background: linear-gradient(135deg, #fef2f2 0%, #fff7ed 100%);
+      border-color: var(--danger-border);
+    }
+
+    .grade-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .grade-value {
+      font-size: 2.1rem;
+      font-weight: 850;
+      margin: 4px 0 6px;
+    }
+
+    .grade-pass .grade-value { color: var(--success); }
+    .grade-fail .grade-value { color: var(--danger); }
+
+    .grade-sub {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .grade-time {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .stat-lbl {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .scale-bar-wrap {
+      margin-bottom: 24px;
+    }
+
+    .scale-bar {
+      position: relative;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg,
+        #fca5a5 0% 70%,
+        #fcd34d 70% 78%,
+        #93c5fd 78% 86%,
+        #86efac 86% 93%,
+        #22c55e 93% 100%);
+      margin: 26px 0 10px;
+    }
+
+    .scale-marker {
+      position: absolute;
+      top: -6px;
+      width: 4px;
+      height: 28px;
+      background: #0f172a;
+      border-radius: 2px;
+      transform: translateX(-50%);
+    }
+
+    .scale-marker-lbl {
+      position: absolute;
+      top: -26px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .scale-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .filter-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 650;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      background: #fff;
+    }
+
+    .review-item.rev-ok { border-left-color: var(--success); }
+    .review-item.rev-bad { border-left-color: var(--danger); background: #fffafa; }
+
+    .rev-q {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .rev-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .tag-ok { color: var(--success); font-weight: 700; }
+    .tag-bad { color: var(--danger); font-weight: 700; }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .answer-grid { grid-template-columns: 1fr; }
+      .question-text { font-size: 1.1rem; min-height: auto; }
+      .bonus-buttons { gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- START / SETTINGS SCREEN -->
+    <section id="setupScreen" class="card">
+      <h1>VIR Gyakorló Vizsga</h1>
+      <p class="subtitle">
+        Vállalati információs rendszerek — véletlenszerű <strong>50 kérdéses</strong>, <strong>25 perces</strong>,
+        csak előre léptethető vizsgaszimulátor (<span id="totalBankCount">0</span> szűrt kérdésből).
+      </p>
+
+      <div class="settings-grid">
+        <div class="setting-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="instantFeedbackCheckbox">
+            <span>
+              <span class="setting-title">Válaszok azonnali megjelenítése</span>
+              <span class="setting-desc">
+                Ha bekapcsolod, minden kérdés megválaszolása után rögtön látod, hogy helyes volt-e.
+                Kikapcsolva csak a vizsga végén kapod meg a kiértékelést (továbblépés után nincs visszalépés).
+              </span>
+            </span>
+          </label>
+        </div>
+
+        <div class="setting-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="dontSaveSeenCheckbox">
+            <span>
+              <span class="setting-title">Ne mentse a már látott (jól megválaszolt) kérdéseket</span>
+              <span class="setting-desc">
+                Bekapcsolva nem tárol el előzményt a böngészőben, és mindig a teljes kérdésbankból sorsol.
+                Kikapcsolva csak a helyesen megválaszolt kérdéseket jegyzi meg, az elrontottak újra elő fognak kerülni.
+              </span>
+            </span>
+          </label>
+        </div>
+
+        <div class="setting-box">
+          <div class="bonus-header">
+            <div>
+              <span class="setting-title">Plusz pontok száma (0–6)</span>
+              <span class="setting-desc">A vizsga végén hozzáadódik az elért pontszámodhoz.</span>
+            </div>
+            <span class="bonus-badge" id="bonusDisplay">+6 pont</span>
+          </div>
+          <div class="bonus-buttons" id="bonusButtons"></div>
+        </div>
+      </div>
+
+      <div class="thresholds-box">
+        <div class="thresholds-title">Ponthatárok (<span id="thresholdNote">+6 plusz ponttal</span>)</div>
+        <div class="thresholds-list" id="thresholdsList"></div>
+      </div>
+
+      <button id="startExamBtn" class="btn btn-primary btn-full">
+        Új 50 kérdéses vizsga indítása (25:00)
+      </button>
+
+      <div class="pool-status">
+        <span id="seenInfo"></span>
+        <button id="resetSeenBtn" class="btn-link" type="button">Helyesen megválaszoltak nullázása</button>
+      </div>
+    </section>
+
+    <!-- EXAM SCREEN -->
+    <section id="examScreen" class="card hidden">
+      <div class="exam-topbar">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="timer-pill" id="timerPill">⏱ 25:00</span>
+          <span class="pill" id="modeBadge">Vizsgamód</span>
+          <span class="pill pill-muted" id="bonusPill">+6 plusz pont</span>
+          <span class="pill pill-muted hidden" id="liveScorePill">Helyes: 0 / 0</span>
+        </div>
+        <button id="quitExamBtn" class="btn-link" type="button">Kilépés / Beállítások</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="question-num" id="questionCounter">1 / 50. kérdés</div>
+      <div class="question-text" id="questionText"></div>
+
+      <div class="answer-grid">
+        <button id="btnIgaz" class="ans-btn" type="button">
+          <span>Igaz</span>
+          <span class="kbd">I / 1</span>
+        </button>
+        <button id="btnHamis" class="ans-btn" type="button">
+          <span>Hamis</span>
+          <span class="kbd">H / 2</span>
+        </button>
+      </div>
+
+      <div id="feedbackBox" class="feedback-box hidden"></div>
+
+      <div class="nav-actions">
+        <button id="nextBtn" class="btn btn-primary" type="button" disabled>Következő →</button>
+        <button id="finishBtn" class="btn btn-primary hidden" type="button" disabled>Vizsga kiértékelése</button>
+      </div>
+
+      <div class="shortcut-hint">
+        Gyorsbillentyűk: <strong>I</strong> / <strong>1</strong> = Igaz &nbsp;•&nbsp;
+        <strong>H</strong> / <strong>2</strong> = Hamis &nbsp;•&nbsp;
+        <strong>Enter</strong> / <strong>Szóköz</strong> / <strong>→</strong> = Következő (visszalépés nincs)
+      </div>
+
+      <div class="q-map-wrap">
+        <div class="q-map-title">Haladás (<span id="answeredCount">0</span> / <span id="examTotalCount">50</span> megválaszolva)</div>
+        <div class="q-map" id="questionMap"></div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultScreen" class="card hidden">
+      <div id="timeoutNotice" class="timeout-notice hidden">
+        Lejárt a 25 perces időkeret — a vizsga automatikusan kiértékelésre került.
+      </div>
+
+      <div id="gradeBanner" class="grade-banner">
+        <div class="grade-label">Érdemjegy</div>
+        <div class="grade-value" id="gradeValue">-</div>
+        <div class="grade-sub" id="gradeSummary">-</div>
+        <div class="grade-time" id="gradeTime"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num" id="statCorrect">0 / 50</span>
+          <span class="stat-lbl">Helyes válasz</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="statBonus">+6</span>
+          <span class="stat-lbl">Plusz pont</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="statTotalPts">0 / 50</span>
+          <span class="stat-lbl">Összpontszám</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="statPercent">0%</span>
+          <span class="stat-lbl">Eredmény (nyers: <span id="statRawPercent">0%</span>)</span>
+        </div>
+      </div>
+
+      <div class="scale-bar-wrap">
+        <div class="scale-bar">
+          <div class="scale-marker" id="scaleMarker" style="left: 0%;">
+            <span class="scale-marker-lbl" id="scaleMarkerLbl">0%</span>
+          </div>
+        </div>
+        <div class="scale-ticks">
+          <span>0%</span>
+          <span>70% (2)</span>
+          <span>78% (3)</span>
+          <span>86% (4)</span>
+          <span>93% (5)</span>
+          <span>100%</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="newExamBtn" class="btn btn-primary" type="button">Új 50 kérdéses vizsga</button>
+        <button id="retryWrongBtn" class="btn btn-secondary hidden" type="button">Hibás kérdések újragyakorlása</button>
+        <button id="backSetupBtn" class="btn btn-secondary" type="button">Beállítások módosítása</button>
+      </div>
+
+      <div class="review-header">
+        <h2 style="margin:0;">Részletes kiértékelés</h2>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="all" type="button">Összes</button>
+          <button class="filter-tab" data-filter="wrong" type="button">Csak hibásak</button>
+          <button class="filter-tab" data-filter="correct" type="button">Csak helyesek</button>
+        </div>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+
+  </div>
+
+  <script>
+    // Beégetett kérdésbank (KERDESEK_SZURT.txt - minden kérdés: [kérdés, válasz])
+    const QUESTION_BANK = [
+      ["A PaaS platformszolgáltatást jelent.", "Igaz"],
+      ["A tudásmenedzsment-rendszerek a vállalatirányítási rendszerek egyik típusának tekinthetők.", "Hamis"],
+      ["Az OLAP-rendszerek relációs adatmodellen alapulnak.", "Hamis"],
+      ["Az adatbányászat fő célja az analitikai modellalkotás.", "Hamis"],
+      ["Az OLAP-rendszerek jellemzően nem olvasásra vannak optimalizálva.", "Hamis"],
+      ["Az adatbányászatnak nem fő célja az analitikai modellalkotás.", "Igaz"],
+      ["A multidimenzionális adatmodellben a dimenziós adatok nem rendezhetők hierarchiába.", "Hamis"],
+      ["A dokumentummenedzsment- és vállalati tartalomkezelő rendszerek nem azonos funkcionalitással bírnak.", "Igaz"],
+      ["A szervezet definíciója szerint az egyének a cél érdekében folyamatosan tevékenykednek.", "Igaz"],
+      ["Az adatok önmagukban is jelentést hordoznak, ezért az értelmezésük nem szükséges az információhoz.", "Hamis"],
+      ["Az információ nem azonos az adatok halmazával.", "Igaz"],
+      ["Az információ nem más, mint az adatok összessége.", "Hamis"],
+      ["Az információnak nincs saját fizikai megjelenése.", "Igaz"],
+      ["A szubjektív információfelfogás szerint az információ abszolút és semleges.", "Hamis"],
+      ["A szubjektív információfelfogásban a felhasználó fejében lévő háttérismeretek (tudás) is fontos szerepet játszanak a feldolgozás során.", "Igaz"],
+      ["Az objektív felfogás szerint az információ félreértelmezése a feldolgozási szabályoktól való eltérésből vagy a megértés hiányából fakad.", "Igaz"],
+      ["Az objektív felfogás szerint az információ félreértését az információ állandóan változó természete okozza.", "Hamis"],
+      ["Az objektív információfelfogás szerint az információ a továbbítása során változatlan, csak a megjelenési formája változik.", "Igaz"],
+      ["Az információs rendszerekben tárolt nagy mennyiségű adat képviseli a legjelentősebb értéket, ezért az időtálló tárolás (perzisztencia) külön figyelmet igényel.", "Igaz"],
+      ["Az információs rendszerben a szoftver képviseli a legnagyobb értéket, az adatok tárolása másodlagos kérdés.", "Hamis"],
+      ["A rendszer egymástól független, külön működő elemek halmaza.", "Hamis"],
+      ["Információs rendszeren általában a személyek, folyamatok és műszaki megoldások olyan szervezeti kontextuson belüli együttműködését értjük, amely a vállalat üzleti céljainak elérésére irányul.", "Igaz"],
+      ["Az információs rendszer kizárólag műszaki megoldásokból (hardver és szoftver) áll.", "Hamis"],
+      ["Az információs rendszerek egyes folyamatai nem feltétlenül automatizáltak.", "Igaz"],
+      ["Az információs rendszerek fejlesztésének és bevezetésének sikertelenségi rátája igen magas.", "Igaz"],
+      ["A vállalati információs rendszerek sajátossága, hogy a teljesítésük eredménye könnyen mérhető.", "Hamis"],
+      ["A vállalati információs rendszerek jellemzően hosszú távú működésre (legalább 5 év, a számviteli élettartam) készülnek.", "Igaz"],
+      ["A vállalati információs rendszerek bevezetése könnyen visszafordítható, ha az eredmény nem megfelelő.", "Hamis"],
+      ["Az információs rendszerek komponensei: személyek, hardver, szoftver, kommunikációs hálózatok és eljárások, folyamatok.", "Igaz"],
+      ["Az információs rendszerek komponensei közé nem tartoznak a személyek.", "Hamis"],
+      ["Az információ a vállalati döntések „nyersanyaga”, a munkaerő, az állóeszközök és a pénztőke mellett önálló erőforrás.", "Igaz"],
+      ["Az információ a vállalatnál nem tekinthető erőforrásnak, csak a munkaerő, az eszközök és a pénz.", "Hamis"],
+      ["A tudás cselekvést indukál, tapasztalatokon keresztül fejlődik, megszerzése hosszú időbe telik, elévülése viszont gyors lehet.", "Igaz"],
+      ["A tudás megszerzése gyors, de az elévülése lassú.", "Hamis"],
+      ["Az a tudás, amelyet nem osztanak meg másokkal, nem bővül, és értéktelenné válik.", "Igaz"],
+      ["Az adat, az információ és a tudás fogalmát nem szabad egymás szinonimájaként használni.", "Igaz"],
+      ["Az információ- és tudásmenedzsmentben az adat, az információ és a tudás ugyanazt jelenti.", "Hamis"],
+      ["Az információs erőforrás-menedzsment (IRM) részei az adat-, a hardver- és szoftver-, a humán- és a hálózat-erőforrás menedzsment, valamint az eljárások és szabályok menedzsmentje.", "Igaz"],
+      ["Az információs erőforrás-menedzsment kizárólag a hardvereszközök beszerzésére és karbantartására vonatkozik.", "Hamis"],
+      ["A hardver- és szoftvererőforrás menedzsmentjében fontos a rendszerszintű megközelítés, a gyors amortizáció és az irreverzibilitás.", "Igaz"],
+      ["A szubjektív információfelfogásban az információ félreértését megfelelő képzéssel teljesen ki lehet küszöbölni.", "Hamis"],
+      ["A CHAOS-jelentés szerint a sikertelen projektek a specifikációt nem elégítették ki teljesen, és túllépték a költség- vagy időkeretet.", "Hamis"],
+      ["Az IT-munkaerő menedzsmentje kizárólag a bérezésre korlátozódik.", "Hamis"],
+      ["Az adatbázis igazgatása az adat-erőforrás menedzsmentből kimarad, az csak az adatok birtoklását szabályozza.", "Hamis"],
+      ["A tranzakciófeldolgozó rendszerek az üzleti tranzakciók során adatokat fogadnak, dolgoznak fel és jelenítenek meg.", "Igaz"],
+      ["A tranzakciófeldolgozó rendszerek a stratégiai döntéshozatal legfőbb eszközei.", "Hamis"],
+      ["A tranzakciók feldolgozása történhet szakaszonként (batch), azonnal (on-line) vagy a szükséges időben (real-time).", "Igaz"],
+      ["A mindennapi, operatív feladatok (rendelésfogadás, számlakiállítás, nyersanyag-fogadás) nagy mennyiségű egyszerű műveletet jelentenek, amelyeket egyszerű alkalmazottak végeznek.", "Igaz"],
+      ["A vezetői információs rendszerek (MIS) az alsó szintű vezetés információigényét elégítik ki, elsősorban a tranzakciós rendszerekből származó információk összesítésével.", "Igaz"],
+      ["A vezetői információs rendszer (MIS) a felső vezetés stratégiai döntéseit támogatja nem összesített, nyers tranzakciós adatokkal.", "Hamis"],
+      ["A MIS előre specifikált jelentéseket küld a menedzsmentnek.", "Igaz"],
+      ["A döntéstámogató rendszerek (DSS) interaktív, ad hoc jellegű döntéstámogatást nyújtanak, például what-if elemzéssel, üzleti szimulációval, kockázatelemzéssel.", "Igaz"],
+      ["A döntéstámogató rendszerek előre rögzített, rendszeres jelentéseket állítanak elő, interakció nélkül.", "Hamis"],
+      ["A felsővezetői információs rendszer (ESS/EIS) kritikus, stratégiai információkat (KPI) szolgáltat a felsővezetőknek, könnyen értelmezhető megjelenítéssel.", "Igaz"],
+      ["A felsővezetői információs rendszer elsősorban részletes tranzakciós adatokat mutat az operatív dolgozóknak.", "Hamis"],
+      ["A döntéstámogató rendszerek már nem csupán statisztikai, hanem adatbányászati eszközökkel is operálnak.", "Igaz"],
+      ["A folyamatirányító rendszerek ipari folyamatokat monitoroznak és vezérelnek (például gyártósori rendszerek).", "Igaz"],
+      ["A munkát támogató (együttműködési) rendszerek a team- és csoportmunkát, valamint a vállalati kommunikációt és együttműködést támogatják.", "Igaz"],
+      ["A vállalati együttműködési rendszerek (groupware) a vállalati műveleteket támogató rendszerek közé tartoznak.", "Igaz"],
+      ["Az információs rendszerek kategóriái nem egymást kizáróak: egy rendszer egyszerre több kategóriába is tartozhat.", "Igaz"],
+      ["Az információs rendszerek kategóriái egymást kizárják: egy rendszer csak egyetlen kategóriába tartozhat.", "Hamis"],
+      ["A vezetőket támogató rendszerek: menedzsment információs rendszer (MIS), döntéstámogató rendszer (DSS) és vezetői információs rendszer (EIS).", "Igaz"],
+      ["A partnerek szerepköre szerint megkülönböztetünk B2E (vállalaton belüli), B2B (vállalatok közötti) és B2C (vállalat és ügyfele közötti) rendszereket.", "Igaz"],
+      ["A B2B rendszerek több vállalat belső információs rendszerét kapcsolják össze, ezért szabványos kommunikációs megoldásokra és biztonsági követelményekre (titkosítás, jogosultságok) van szükség.", "Igaz"],
+      ["A B2C alkalmazásoknál fontos az egyszerűen kezelhető felület, a konkurenciakezelés, a teljesítmény és a skálázhatóság.", "Igaz"],
+      ["A B2C rendszerek felhasználói jellemzően kisszámú, jól képzett vállalati alkalmazottak.", "Hamis"],
+      ["A B2E rendszerek vállalaton belüliek, a felhasználók száma általában nem túl nagy, és az üzleti logikához alkalmazkodó összetettebb funkciók jellemzik őket.", "Igaz"],
+      ["A vállalati információs rendszerek két nagy csoportja: a vállalat mindennapi műveleteit támogató és a vezetők munkáját támogató rendszerek.", "Igaz"],
+      ["A döntéshozatali hierarchia felső szintjén az információ jellemzően ad hoc, összegzett, előre tekintő és külső, az alsó szinten előre specifikált, ütemezett, részletes és belső.", "Igaz"],
+      ["Jól strukturált problémában a célok és a cselekvési változatok ismertek, és megfelelő eljárás áll rendelkezésre a kedvező változat kiválasztására.", "Igaz"],
+      ["A rosszul strukturált problémák megoldásához mindig rendelkezésre áll kész eljárás.", "Hamis"],
+      ["A passzív döntéstámogató rendszer támogatja az adatfeldolgozást és a döntési folyamatot, de nem áll elő döntési vagy megoldási javaslattal.", "Igaz"],
+      ["Az aktív döntéstámogató rendszer nem készít döntési javaslatot, csak az adatfeldolgozást segíti.", "Hamis"],
+      ["A kooperatív döntéstámogató rendszerben a rendszer javaslatot generál, a döntéshozó alakítja és finomítja, majd újra értékelésre visszaadja, így a döntés iteratív folyamatban születik.", "Igaz"],
+      ["A kommunikációalapú döntéstámogatás elsősorban a döntéshozók együttműködését és információik megosztását segíti.", "Igaz"],
+      ["Az operatív és a stratégiai megközelítés eltérő adatfeldolgozási módszereket igényel.", "Igaz"],
+      ["A döntéstámogató rendszerek (DSS) az operatív szint nagy mennyiségű, egyszerű tranzakcióját dolgozzák fel.", "Hamis"],
+      ["A MIS interaktív, ad hoc what-if elemzést végez a felsővezetők számára.", "Hamis"],
+      ["A B2B rendszerek tipikus felhasználói az ismeretlen, nagy számú magánügyfelek.", "Hamis"],
+      ["A B2E rendszerek különböző vállalatok alkalmazásainak együttműködését segítik.", "Hamis"],
+      ["A vállalati műveleteket támogató rendszerek közé nem tartoznak a dokumentumkezelő rendszerek.", "Hamis"],
+      ["A felsővezetői információs rendszer adatforrásai kizárólag a tranzakciófeldolgozó rendszerek.", "Hamis"],
+      ["A folyamatirányító rendszerek a team- és csoportmunkát, valamint a vállalati kommunikációt támogatják.", "Hamis"],
+      ["A döntéstámogató rendszerek fogalma letisztultabb, mint a tranzakciófeldolgozó és a vezetői információs rendszereké.", "Hamis"],
+      ["A stratégiai vezetés információja előre specifikált, ütemezett, részletes és hátra tekintő.", "Hamis"],
+      ["A kooperatív döntéstámogató rendszer a döntéshozó beavatkozása nélkül, automatikusan hozza meg a végső döntést.", "Hamis"],
+      ["A tranzakciók feldolgozása kizárólag szakaszonként (batch) történhet.", "Hamis"],
+      ["A vezetői információs rendszer (MIS) elsősorban a hosszú távú stratégiai tervezést támogatja.", "Hamis"],
+      ["Rendszer-architektúrának a rendszerek alapvető felépítését, működési elvét nagy vonalakban bemutató tervet, illetve koncepciót nevezzük.", "Igaz"],
+      ["A részletes terv (detailed design) a legmagasabb szintű absztrakció, a komponensek kis felbontásban szerepelnek benne.", "Hamis"],
+      ["A funkcionális követelmények azt határozzák meg, hogy a bemenetre milyen kimenetet kell előállítani és hogyan viselkedik a rendszer a felhasználóval.", "Igaz"],
+      ["A skálázhatóság a funkcionális követelmények közé tartozik.", "Hamis"],
+      ["A horizontális skálázás több gép használatát, a vertikális skálázás gyorsabb CPU-t vagy több RAM-ot jelent.", "Igaz"],
+      ["A központosított rendszerekben egy alkatrész meghibásodása az egész rendszer leállását okozhatja.", "Igaz"],
+      ["A központosított rendszer több meghibásodási ponttal rendelkezik, mint az elosztott.", "Hamis"],
+      ["A központosított rendszerek adminisztrációja, üzemeltetése és karbantartása természeténél fogva egyszerűbb és olcsóbb.", "Igaz"],
+      ["A központosított rendszerek egyik fő előnye a rugalmasság és az egyszerű módosíthatóság.", "Hamis"],
+      ["Az elosztott rendszerek rugalmasabbak, könnyebben alkalmazkodnak a körülmények folyamatos változásához.", "Igaz"],
+      ["Az elosztott rendszerek hátránya, hogy nem skálázhatók.", "Hamis"],
+      ["Az elosztott rendszerek olcsó tucattermékekkel is nagy megbízhatóságot és rendelkezésre állást érhetnek el drága hardvermegoldások helyett.", "Igaz"],
+      ["Az információs rendszerek két legfőbb architekturális tervezési mintája a kliens-szerver architektúra és a rétegszerkezet.", "Igaz"],
+      ["A szervermodulokat futtató számítógépek jellemzően nagy teljesítményű, hibatűrő rendszerek, amelyek egyszerre több klienssel osztják meg erőforrásaikat.", "Igaz"],
+      ["A kliensszámítógépek is megosztják az erőforrásaikat a szerverrel, mint egyenrangú társak.", "Hamis"],
+      ["A rétegszerkezetben minden réteg eltakarja az alatta fekvő rétegeket a fölötte találhatók elől.", "Igaz"],
+      ["Az angol szakirodalom szerint a „layer” a logikailag elkülönített réteget, a „tier” a fizikai szeparációt (kliens- vagy szerveroldali telepítés) hangsúlyozza.", "Igaz"],
+      ["Az egygépes alkalmazásban minden egyetlen számítógépen történik, enterprise környezetben nagyon ritka (például Notepad++).", "Igaz"],
+      ["A kétrétegű alkalmazásban a (vastag)kliens egy központi adatbázis-szerverhez csatlakozik, a közös adatokat a szerver tárolja, a kliensek az adatok megjelenítéséért és manipulációjáért felelősek.", "Igaz"],
+      ["Ha a kétrétegű alkalmazásban az üzleti logika a kliensoldalra kerül, a rendszer nehezen skálázható, telepíthető és karbantartható.", "Igaz"],
+      ["Kétrétegű alkalmazásban az üzleti logika kliensoldali megvalósítása könnyen skálázható és egyszerűen karbantartható.", "Hamis"],
+      ["A háromrétegű alkalmazás rétegei: prezentációs réteg (vékonykliens megoldás), üzleti logika és adatelérési réteg.", "Igaz"],
+      ["A vastagkliens (thick/fat client) megoldások a kétrétegű kliens-szerver architektúrákhoz kapcsolódnak.", "Igaz"],
+      ["A vastagkliens megoldások fő hátránya a lassú reakcióidő és a gyenge grafikus felület.", "Hamis"],
+      ["Vékonykliens környezetben természetes adottság a platformfüggetlenség, a kliensoldali hardverek rugalmasabban választhatók, és a megközelítés biztonsági szempontból is kedvezőbb.", "Igaz"],
+      ["A vékonykliens megoldások kevésbé skálázhatók és biztonsági szempontból kedvezőtlenebbek, mint a vastagkliensek.", "Hamis"],
+      ["A böngészőre épülő vékonykliens-megoldásokban a kliensoldalon elegendő egy böngésző, ami egyszerűsíti a telepítést és a karbantartást.", "Igaz"],
+      ["A komponensalapú rendszerek alapvetően az objektumorientáltságra épülnek, de azt kiegészítik a bináris szintű, feketedoboz-jellegű újrafelhasználással.", "Igaz"],
+      ["A kész részmegoldások és előre gyártott modulok alapján történő építkezés új, magasabb absztrakciós szintet vezet be a tervezésben és a fejlesztésben.", "Igaz"],
+      ["A csatoltság azt jellemzi, hogy a rendszerkomponensek milyen mértékben függnek egymástól.", "Igaz"],
+      ["A szolgáltatásorientált architektúra (SOA) olyan rendszerépítési stílus, amelynek célja a laza csatolás megvalósítása az együttműködő szoftvermodulok között.", "Igaz"],
+      ["A szolgáltatásorientált architektúra célja a szoros csatolás megvalósítása az együttműködő modulok között.", "Hamis"],
+      ["Az XML 1996-ban kifejlesztett egységes, nyitott szabvány, amely ember és gép által olvasható, strukturált, öndokumentáló.", "Igaz"],
+      ["Web 2.0 (webkettő) a közösségi szolgáltatások gyűjtőneve, ahol szöveges vagy multimédiás tartalmat a felhasználók maguk hoznak létre, töltenek fel és osztanak meg.", "Igaz"],
+      ["A peer-to-peer rendszereknek a vállalati információs rendszerekben elsősorban kommunikációs jellegű felhasználása jellemző.", "Igaz"],
+      ["Az elosztott rendszerekben a komponensek nem autonómok, és homogén technológiát használnak.", "Hamis"],
+      ["A központosított rendszerekben a terhelés egyenletesen oszlik el a komponensek között.", "Hamis"],
+      ["A kliens-szerver modellben a szerver irányítja a klienst, tehát a két oldal alá-fölérendelt viszonyban áll.", "Hamis"],
+      ["A „tier” a logikailag elkülönített réteget, a „layer” a fizikai szeparációt jelöli.", "Hamis"],
+      ["Az egygépes alkalmazás az enterprise környezet tipikus architektúrája, erős kollaborációval.", "Hamis"],
+      ["A háromrétegű alkalmazásban a prezentációs réteg valósítja meg az üzleti logikát.", "Hamis"],
+      ["A vastagkliens megoldások a háromrétegű, a vékonykliensek a kétrétegű kliens-szerver architektúrához kapcsolódnak.", "Hamis"],
+      ["Az elérhetőség és a biztonság a funkcionális követelmények közé tartozik.", "Hamis"],
+      ["A vertikális skálázás több gép használatát jelenti.", "Hamis"],
+      ["Az XML bevezetése után a sokféle szabvány mellett egyedi adattárolási formák is szükségesek maradtak, mert az XML nem strukturált.", "Hamis"],
+      ["A laza csatolás hátránya, hogy az elemek csak egymással együtt működőképesek.", "Hamis"],
+      ["A komponensalapú rendszerek ereje a forráskód-szintű (fehér dobozos) újrafelhasználás.", "Hamis"],
+      ["A felhőszolgáltatásban az erőforrásokat a szolgáltató kizárólag egy-egy ügyfélhez rendeli.", "Hamis"],
+      ["A felhőalapú szolgáltatások elérése gyakran böngészőn keresztül történik.", "Igaz"],
+      ["A felhőszolgáltatások egyik fő jellemzője a magas kezdeti befektetés.", "Hamis"],
+      ["A felhőszolgáltatások hátránya lehet a szolgáltató szakértelmének és megbízhatóságának nehéz ellenőrizhetősége, a vállalati kontroll elvesztésének kockázata és a bizonytalan jogi szabályozás.", "Igaz"],
+      ["A felhőszolgáltatásoknak négy fő típusa különböztethető meg: infrastruktúra-, platform-, alkalmazás- és adatkezelő szolgáltatás.", "Igaz"],
+      ["Az infrastruktúraszolgáltatásban (IaaS) a szolgáltató átvállalja az operációs rendszer és az alkalmazások felügyeletét is.", "Hamis"],
+      ["Az IaaS teljes kontrollt ad az ügyfélnek a futtatott szoftverek felett, és tetszőleges alkalmazáskörnyezet használható benne.", "Igaz"],
+      ["A platformszolgáltatásban (PaaS) a szolgáltató a hardver mellett a futtatókörnyezetet is biztosítja az alkalmazásokhoz, fejlesztőkészlettel és üzemeltetést segítő eszközökkel.", "Igaz"],
+      ["A PaaS hátránya, hogy az elkészült alkalmazások az adott szállító platformjához kötődnek.", "Igaz"],
+      ["A PaaS-ben az üzleti alkalmazások üzemeltetését és frissítését is a szolgáltató végzi.", "Hamis"],
+      ["A SaaS (Software as a Service) modellben maguk az üzleti alkalmazások is a szolgáltatónál futnak, az ügyfél böngészőn vagy terminálon keresztül dolgozik velük.", "Igaz"],
+      ["A SaaS fő előnye a licencdíjak, valamint a hardver- és üzemeltetési költségek csökkenése.", "Igaz"],
+      ["A SaaS esetén az ügyfél fizetési modellje lényegesen különbözik a hagyományos licenc-vásárlásétól (használat alapú, közműszerű).", "Igaz"],
+      ["A magánfelhők lényegében átfogó szervezetautomatizálási, folyamatszervezési és infrastruktúraműködtetési módszertanok, amelyek bevezetése az IT-konszolidáció része.", "Igaz"],
+      ["A nyilvános felhő egy szervezet kizárólagos, belső használatára épülő felhő.", "Hamis"],
+      ["Az Amazon az AWS (Amazon Web Services) néven indított nyilvános számításifelhő-szolgáltatást.", "Igaz"],
+      ["Az ASP-szolgáltatás népszerűvé válása az 1990-es évek végén kezdődött.", "Igaz"],
+      ["Az ERP-ASP és ERP-SaaS standardizált ERP-rendszerek esetében valósítható meg hatékonyan, az ügyfél a szolgáltató szerverein futó alkalmazásokat az interneten át használja.", "Igaz"],
+      ["Az ASP/SaaS előnye az ügyfél számára: nincs tőkelekötés, megspórolható az informatikus szakemberek jelentős része, jó tervezhetőség és költségkontroll, jó skálázhatóság, távmunka.", "Igaz"],
+      ["Az ASP/SaaS kockázata a bizalmas adatok külső szolgáltatónál tárolása, az internetkapcsolat megszakadása és a helyben működő alkalmazásokkal fellépő szinkronizációs problémák.", "Igaz"],
+      ["Az ASP-szolgáltatónál méretgazdaságossági előnyök (economy of scale) keletkeznek.", "Igaz"],
+      ["Az SLA (Service-Level Agreement) a szolgáltatási szint szerződés.", "Igaz"],
+      ["A virtualizáció során egy fizikai szerveren több virtuális gép futhat, ami a szerverkonszolidáció alapja.", "Igaz"],
+      ["Az IaaS, PaaS és SaaS a felhőszolgáltatás-modell három fő rétege: a saját kezelésű rész sorrendben egyre kisebb lesz (IaaS → PaaS → SaaS).", "Igaz"],
+      ["Nagy felhőszolgáltatók: Amazon Web Services, Microsoft Azure, Google Cloud Platform, Oracle Cloud, IBM Cloud, Alibaba Cloud, Salesforce.", "Igaz"],
+      ["Az IaaS a futtatókörnyezetet és a fejlesztőkészletet is biztosítja az ügyfélnek.", "Hamis"],
+      ["A PaaS-ben az ügyfél a hardvert és az operációs rendszert is maga felügyeli.", "Hamis"],
+      ["A magánfelhő az ügyfelek sokaságának kiszolgálására készül, bárki használhatja.", "Hamis"],
+      ["A felhőszolgáltatás költsége független a ténylegesen igénybe vett erőforrásoktól, fix és magas.", "Hamis"],
+      ["Az ASP-modell az 1970-es években vált népszerűvé.", "Hamis"],
+      ["Az ASP/SaaS egyik előnye, hogy a bizalmas adatok tárolása teljes mértékben az ügyfél kezében marad.", "Hamis"],
+      ["A felhőalapú megoldások testreszabhatósága általában meghaladja az egyedi fejlesztésű rendszerekét.", "Hamis"],
+      ["Az SLA a szolgáltató szoftverlicenc-szerződését jelenti.", "Hamis"],
+      ["A felhőszolgáltatások használatakor a vállalati kontroll az adatok felett jellemzően nő.", "Hamis"],
+      ["Az ERP (Enterprise Resource Planning) szó szerinti magyar fordítása vállalati erőforrás-tervezés, de általában integrált vállalatirányítási rendszerként használjuk.", "Igaz"],
+      ["Az ERP-rendszerek fejlődése: 1960-as évek készlet- és számviteli alkalmazások, 1970-es évek MRP, 1980-as évek MRP II, 1990-es évek ERP, 2000-es évek ERP II.", "Igaz"],
+      ["Az ERP-rendszerek közvetlen elődje az 1980-as évek MRP-rendszere, az MRP II az ERP után jelent meg.", "Hamis"],
+      ["Az ERP-k több modulból állnak, amelyek általában egymástól elválasztva is bevezethetők, és egy modul többnyire egy üzleti területre fókuszál.", "Igaz"],
+      ["Az ERP-rendszerben a modulok egyetlen közös adatbázisra épülnek (SSOT, single source of truth).", "Igaz"],
+      ["Az ERP-rendszerben minden modul külön adatbázist használ, amelyek között nincs kapcsolat.", "Hamis"],
+      ["Az ügyviteli rendszerek kevesebb modulból állnak, és megfelelő telepítés után gyakorlatilag azonnal működnek – az ERP bevezetése hónapokat, speciális esetben éveket is igénybe vehet.", "Igaz"],
+      ["Az ERP-rendszerek bevezetése általában néhány órát igényel, az ügyviteli rendszereké hónapokat.", "Hamis"],
+      ["A vállalati információs rendszerekben a dobozos (off-the-shelf) alkalmazások késztermékek, amelyek több vállalattípusnál is előforduló tipikus üzleti folyamatok automatizálását támogatják.", "Igaz"],
+      ["A vállalatirányítási rendszerek feladata a vállalat belső és külső erőforrásainak kezelése és a teljes vállalat üzleti folyamatainak számítógépes lefedése.", "Igaz"],
+      ["A vállalatirányítási rendszerek hátránya: drága, bonyolult, nem mindig illeszkedik az üzleti folyamatokhoz, és nehezen integrálható más alkalmazásokkal.", "Igaz"],
+      ["A vállalatirányítási rendszerek bevezetése olyan egyszerű, mint egy irodai alkalmazásé.", "Hamis"],
+      ["A vállalatirányítási rendszerek egyfajta tipikus, jól bevált (best practice) folyamatkezelést biztosítanak.", "Igaz"],
+      ["A vállalatirányítási rendszerek saját rendszertervező és modellező (CASE) eszközöket biztosítanak a testreszabáshoz.", "Igaz"],
+      ["Az SAP környezetben saját alkalmazásokat az ABAP Workbench fejlesztési platformon lehet kidolgozni, és a hibakereséshez, teszteléshez is támogatást ad.", "Igaz"],
+      ["A teljesítménytesztelés célja a rendszer teljesítőképességének feltárása a válaszidők és az átbocsátóképesség tekintetében.", "Igaz"],
+      ["A próbaüzemet általában azok az alkalmazottak végzik, akik majd az éles rendszerrel fognak dolgozni.", "Igaz"],
+      ["Az SAP Business One egyszerűbb alkalmazás, amelyet elsősorban a kis- és középvállalatoknak szánnak, a Business Suite komplex rendszer, elsősorban nagyvállalatoknak.", "Igaz"],
+      ["Az SAP-t 1972-ben alapította öt volt IBM-alkalmazott, alapkoncepciója egy integrált, egységes, valós idejű üzleti szoftver volt.", "Igaz"],
+      ["Az SAP-nak 2021-ben több mint 400 000 ügyfele volt több mint 180 országban, ügyfeleinek 80%-a kis- és középvállalat.", "Igaz"],
+      ["Az SAP ügyfeleinek többsége nagyvállalat, a kis- és középvállalatok aránya elhanyagolható.", "Hamis"],
+      ["A vállalatok által használt ERP-modulok közül a legnagyobb a pénzügy-számvitel (kb. 91,5%) penetrációja a Gartner 2018-as adatai szerint.", "Igaz"],
+      ["A vállalati alkalmazásintegráció (EAI) a hatékonyan együttműködő és karbantartható alkalmazásrendszer kialakításával foglalkozó külön információtechnológiai szakterület.", "Igaz"],
+      ["Az első integrációs irányzat a vállalati alkalmazások kommunikációs platformját egy egységes adatátviteli környezettel, az úgynevezett köztesrendszerrel (middleware) próbálta közös nevezőre hozni.", "Igaz"],
+      ["Integráció szükséges lehet új alkalmazások bevezetésekor, meglévők kapcsolatának bővítésekor, üzleti partnerek és ügyfelek felé történő kapcsolódáskor, heterogén rendszerek együttműködésénél és vállalati egyesüléseknél.", "Igaz"],
+      ["A szigetszerű alkalmazások egymástól függetlenül, integráció nélkül megtervezett alkalmazások, és az alkalmazáspáronként kialakított összeköttetésükből jön létre a spagetti-kapcsolatrendszer.", "Igaz"],
+      ["A szigetszerű alkalmazások olyan, integrált vállalatirányítási rendszerek, amelyek közös adatbázisra épülnek.", "Hamis"],
+      ["A rendszerintegrációs projektek nagy része sikertelenül végződik: egy 2003-as amerikai felmérés szerint kb. 70%-uk.", "Igaz"],
+      ["Az integrációs projektek többsége sikeresen, a tervezett költségkereten belül zárul.", "Hamis"],
+      ["Az integráció javítja az üzletmenet hatékonyságát, csökkenti az adminisztratív létszámot, és gyorsítja a munkafolyamatokat, mert kiküszöböli az emberi adatbevitelt a rendszerek között.", "Igaz"],
+      ["Az integrációs folyamat hasonlít az alkalmazásfejlesztési folyamathoz: elemzés, koncepcióalkotás, tervezés, megvalósítás, bevezetés.", "Igaz"],
+      ["Az EDI (Electronic Data Interchange) szabványos formátumú elektronikus adatcsere a vállalatok között.", "Igaz"],
+      ["A vállalatirányítási rendszerek egy része egyfajta „információs börtönt” is jelent: sokáig nehezen működtek együtt a vállalat egyéb alkalmazásaival.", "Igaz"],
+      ["Az MRP II az 1990-es években jelent meg, az ERP az 1980-as években.", "Hamis"],
+      ["Az ERP II az 1970-es évek terméke.", "Hamis"],
+      ["Az ERP-modulok közül a pénzügy-számvitel penetrációja a legalacsonyabb.", "Hamis"],
+      ["A próbaüzemet külső szakértők végzik, a későbbi felhasználók nem vesznek benne részt.", "Hamis"],
+      ["A vállalatirányítási rendszerek mögött tipikusan nem relációs, fájlalapú tárolás áll.", "Hamis"],
+      ["Az SAP-ot 1989-ben alapította négy volt Microsoft-alkalmazott.", "Hamis"],
+      ["Az SAP ügyfeleinek csupán 20%-a kis- és középvállalat.", "Hamis"],
+      ["Az SAP Business One elsősorban nagyvállalatoknak szánt komplex rendszer.", "Hamis"],
+      ["Az SAP NetWeaver az SAP saját relációs adatbázis-kezelője.", "Hamis"],
+      ["Az integrációs projektek sikertelenségének oka szinte mindig technológiai jellegű.", "Hamis"],
+      ["A középszoftver (middleware) bevezetése az alkalmazások egyenkénti, pont-pont összekötését jelenti.", "Hamis"],
+      ["Az EDI az ERP-rendszer moduljai közötti belső adatcsere.", "Hamis"],
+      ["Alkalmazásintegrációra csak új alkalmazások bevezetésekor van szükség.", "Hamis"],
+      ["A döntéstámogatás három fő eszközcsaládja: az egyszerű összegzést és statisztikát végző OLAP-rendszerek, az adatbányászati rendszerek és az adatokra modelleket építő analitikai eszközök.", "Igaz"],
+      ["A szakértői rendszerek általában azon alapulnak, hogy elemi tények, ontológiák, szabályok segítségével modellezik és eltárolják a döntéshozó tudását, és az adott tudásbázis fölött szimulálják a döntéshozást.", "Igaz"],
+      ["A tudáskezelő rendszer (KMS) a szakértői rendszerek egyik típusa, amely a vállalati alkalmazottak által előállított tudást és szakértelmet rendezett formában elérhetővé teszi mások számára.", "Igaz"],
+      ["A tudáskezelés olyan alaprendszerekre épül, amelyek képesek az információk kategorizált tárolására (metaadatok kezelése és indexelés) és széles körű megosztására (kollaborációs eszközök, jogosultságkezelés).", "Igaz"],
+      ["A tudáskezelő rendszer az ERP-rendszerek egyik alaptípusa, amely a vállalat gyártási folyamatait tervezi.", "Hamis"],
+      ["A tudásmenedzsment folyamatának része a tudás létrehozása, megosztása és alkalmazása.", "Igaz"],
+      ["A tartalomkezelő rendszer (CMS) olyan szoftver, amelyet több személy együttműködésével készülő munkák koordinálására dolgoztak ki: egyszerre többen tárolhatnak és oszthatnak meg adatokat, a hozzáférés szerep szerint szabályozott.", "Igaz"],
+      ["A tartalomkezelő rendszer (CMS) olyan szoftver, amely egyetlen felhasználó számára tárolja a dokumentumokat, hozzáférés-szabályozás nélkül.", "Hamis"],
+      ["Az operatív rendszerekben az adatok rögzítése gyakran hiányos, ezért az elemzés előtt adattisztítás kell.", "Igaz"],
+      ["A döntéstámogató rendszerek lényege, hogy az összegyűjtött bemeneti adatokat olyan formára hozzák, amely a felhasználók számára megkönnyíti az adott helyzet megfelelő értékelését.", "Igaz"],
+      ["Az operatív (OLTP) rendszerek jellemzően kevés felhasználóval, kevés, de összetett lekérdezést futtatnak, és túlnyomórészt olvasásra készültek.", "Hamis"],
+      ["Az elemző (stratégiai) adatkezelésben az egyszer bekerült adatok változatlanok maradnak, a hangsúly az állapottörténet rögzítésén van.", "Igaz"],
+      ["Az adattárház bemeneti adatai az operatív rendszerekből érkeznek.", "Igaz"],
+      ["Ha az adattárból csupán az adatok egy speciális felhasználói csoport (marketing, készletgazdálkodás, pénzügy) számára szükséges részét kezeljük, adatpiacról (data mart) beszélünk.", "Igaz"],
+      ["Az adattárház-építés menete: adatkinyerés, adattisztítás, átalakítás, betöltés és rendszeres frissítés.", "Igaz"],
+      ["Az adatbányászati projektek időigényének túlnyomó részét maga az adatbányászati algoritmus futtatása teszi ki.", "Hamis"],
+      ["A multidimenziós adatmodellben a központban a tényadatok (például költség, raktárkészlet, értékesítés) állnak, amelyeket a dimenziós adatok (terméktípus, gyártó, idő, telephely, szervezeti egység) jellemeznek.", "Igaz"],
+      ["A dimenziós adatokat nem közvetlenül, hanem hierarchiába rendezve alkalmazzuk a tényadatok jellemzésére.", "Igaz"],
+      ["A hópehelyséma a csillagséma redundáns dimenzióadatainak normalizált formája.", "Igaz"],
+      ["Az OLAP „online” jelzője azt jelenti, hogy a rendszer csak élő internetkapcsolattal működik.", "Hamis"],
+      ["A Codd által meghatározott OLAP-szabályrendszer 12 szabályt tartalmaz – az OLAP öt fő tulajdonságát a FASMI betűszó foglalja össze.", "Igaz"],
+      ["A MOLAP a multidimenziós tárolást, a ROLAP a relációs tárolást használja, a HOLAP a kettőt ötvözi.", "Igaz"],
+      ["Ritka adatok esetén a MOLAP-architektúra ugyanannyi multidimenziós adat tárolásához akár 2–10-szer kevesebb helyet igényel, mint a ROLAP.", "Igaz"],
+      ["A szeletelés (slice) során a hiperkocka egyik dimenzióját fix értéken rögzítjük, a részkocka-kiválasztás (dice) során több dimenzióban a kiválasztott értékekre szűkítünk.", "Igaz"],
+      ["A lefúrás (drill-down) megnöveli egy dimenzió felbontását, a felgörgetés (roll-up) csökkenti az elemzés felbontását egy magasabb hierarchiaszintre lépve.", "Igaz"],
+      ["A lefúrás (drill-down) magasabb hierarchiaszintre lép, és csökkenti az elemzés felbontását.", "Hamis"],
+      ["Az elforgatás (pivot) a kocka adatait módosítja, és új tényadatokat számít.", "Hamis"],
+      ["Az adatbányászat adatbázisokban végzett önálló tudásfeltárás, amely korábban nem ismert, váratlan, nem triviálisan előállítható információk megszerzésére irányul.", "Igaz"],
+      ["Az adatbányászat fő területei: gyakori elemek társítása, szekvenciaelemzés, osztályozás, klaszterezés és a szokatlan, kilógó értékek keresése.", "Igaz"],
+      ["Az osztályozás során a rekordokat előre ismert csoportokba soroljuk, a klaszterezésnél nincsenek előre meghatározott kategóriák és tanítópéldák, a csoportokat az elemek hasonlósága alapján alakítjuk ki.", "Igaz"],
+      ["A klaszterezés során a rekordokat előre ismert csoportokba soroljuk tanítópéldák alapján.", "Hamis"],
+      ["Az analitika (analytics) a matematika, a statisztika, az algoritmuselmélet és a számítógép-tudományok módszereit összesítő interdiszciplináris tudományág, amelyben a hangsúly a modellek felépítésén van.", "Igaz"],
+      ["Az adattisztítás feladata a zaj, a redundancia és az inkonzisztencia eltávolítása a nyers adatokból, illetve a hiányos adatok valamilyen kezelése.", "Igaz"],
+      ["Az adatredukció lényege, hogy a nagy mennyiségű alapadatból kisebb, de az eredeti adathalmaz fontos tulajdonságait megőrző kivonatot készítünk.", "Igaz"],
+      ["A normalizálás az értékkészletet fix tartományba (például [0,1] vagy [−1,1]) transzformálja, hogy egy széles értékkészletű dimenzió ne torzítsa az elemzést.", "Igaz"],
+      ["Az attribútumok diszkretizálásának tipikus eszköze a kvantálás: kategóriákat alakítunk ki, és ezekhez alsó és felső határokat rendelünk.", "Igaz"],
+      ["A dice (részkocka) művelet egy dimenziót rögzít egy fix értéken.", "Hamis"],
+      ["A felgörgetés (roll-up) növeli az elemzés felbontását.", "Hamis"],
+      ["A MOLAP az adatokat relációs táblákban, a ROLAP multidimenziós tömbökben tárolja.", "Hamis"],
+      ["Az adatpiac (data mart) a vállalat összes adatát tartalmazza.", "Hamis"],
+      ["A hópehelyséma a csillagséma redundáns, denormalizált változata.", "Hamis"],
+      ["Az adatbányászat egyik klasszikus feladata a tranzakciók rögzítése.", "Hamis"],
+      ["Az osztályozásnál nincsenek előre meghatározott kategóriák és tanítópéldák.", "Hamis"],
+      ["Az adatbányászati projektek időigényének átlagosan 70%-át az eredmények bemutatása teszi ki.", "Hamis"],
+      ["Az operatív rendszerekben az adatrögzítés jellemzően teljes, ezért az elemzés előtt nincs szükség adattisztításra.", "Hamis"],
+      ["Az adattisztítás feladata új tényadatok előállítása.", "Hamis"],
+      ["A normalizálás az értékeket alsó és felső határokkal kategóriákba sorolja.", "Hamis"],
+      ["A tudáskezelő rendszer (KMS) a tranzakciós adatokat összesíti az alsó szintű vezetők számára.", "Hamis"],
+      ["A szakértői rendszerek OLAP-kockákra és statisztikai összegzésre épülnek.", "Hamis"],
+      ["A tartalomkezelő rendszer (CMS) mindenkinek korlátozás nélküli hozzáférést ad az összes adathoz.", "Hamis"],
+      ["Az analitika (analytics) hangsúlya az adatok tárolásán van, nem a modellek felépítésén.", "Hamis"],
+      ["Az üzleti intelligencia (BI) fogalma az operatív rendszereket kizárja, csak a döntéstámogató eszközöket jelenti.", "Hamis"],
+      ["A HOLAP kizárólag relációs tárolást használ.", "Hamis"],
+      ["Az OLAP-rendszerekben a felhasználók jellemzően ügyintézők, akik rekordonként rögzítenek adatot.", "Hamis"],
+      ["Az adatminőség jellemzői: tartalom, pontosság, időszerűség, megújíthatóság, összeillőség, épség, megbízhatóság és ár.", "Igaz"],
+      ["Az adat tartalma szempontjából azt kell pontosan tudni, mit jelent az adat – szabatos és egyértelmű meghatározás szükséges.", "Igaz"],
+      ["Az adat pontossága kifejezhető abszolút (az adat mértékegységében) vagy relatív (százalékos) értékben.", "Igaz"],
+      ["Az időszerűség az adat keletkezésének időpontját és az avulásáról szóló információt jelenti – időnként megújított adatoknál fontos.", "Igaz"],
+      ["Az összeillőség azt jelenti, hogy az azonos rendszerbe (adatgyűjtési módszer, mértékegység, leíró modell) tartozó adatok összeférnek.", "Igaz"],
+      ["Az épség azt jelenti, hogy az adatok a tárolás vagy a továbbítás közben nem változtak meg véletlen, műszaki vagy rosszhiszemű módon.", "Igaz"],
+      ["Az adat létrehozásának költsége (ára) is minőségi jellemző, amelynek összhangban kell lennie a többi minőségi jellemzővel.", "Igaz"],
+      ["A megbízhatóság az adat tartalmának és pontosságának jellemzője, a forrásra nem vonatkozik.", "Hamis"],
+      ["A hiányzó adatok megjelenése egyforma, okuk azonban többféle lehet: üres érték, nemlétező érték, nem teljes adat, nem gyűjtött adat.", "Igaz"],
+      ["Üres értékről akkor beszélünk, amikor a válaszoló vagy ügyfél nem akar megadni valamit (például telefonszámot) – ez bizonyos értelemben értékes információ is lehet.", "Igaz"],
+      ["A nemlétező érték azt jelenti, hogy az ügyfél nem akart megadni egy adatot.", "Hamis"],
+      ["A ködös definíciók csoportjába tartozik a helytől függő értelmű adatmező, a vállalat-összevonások miatt azonos jelentésű kódok keveredése és a ködös ügyfél-definíció.", "Igaz"],
+      ["Hibásan gyűjtött adat például az időpont, ha nem figyelnek az időzónákra.", "Igaz"],
+      ["A hiányzó adatok csoportjába tartozik a ködös ügyfél-definíció.", "Hamis"],
+      ["A GIGO („garbage in, garbage out”) elv szerint a rossz bemeneti adatokból a rendszer mindig jó kimenetet képes előállítani.", "Hamis"],
+      ["A vezetői jelentésekben a döntéshez elég a megfelelő nagyságrend és trend, ezért nagyobb pontatlanság is megengedhető, mint például a könyvelésben.", "Igaz"],
+      ["Egy rendszer megbízhatóságát rendszerszemléletben kell vizsgálni, és a teljes rendszer megbízhatóságát a leggyengébb láncszem határozza meg.", "Igaz"],
+      ["A tipikus kliens-szerver architektúrában a szerver és az elérését biztosító hálózati infrastruktúra a kritikus pont, mert sok felhasználó és folyamat közösen használja.", "Igaz"],
+      ["Az elérhetőség a hibamentes időszak és a teljes vizsgált időszak aránya, az MTBF/(MTBF + MTTR) képlettel számítható.", "Igaz"],
+      ["Az elérhetőség növelésének egyetlen módja az MTBF csökkentése.", "Hamis"],
+      ["Az üzletmenet-folytonosság (BC) a hagyományos, IT-központú katasztrófavédelemnél (DR) átfogóbb: a legfontosabb üzleti folyamatok működési feltételeinek folyamatos biztosítására összpontosít.", "Igaz"],
+      ["Az üzletmenet-folytonosság tervezése üzleti hatáselemzéssel (BIA) indul: a kritikus üzleti folyamatok és az őket támogató alkalmazások azonosításával.", "Igaz"],
+      ["Az RTO a helyreállított adatok megengedett legnagyobb elvesztését (adatvesztés mértékét) jelenti.", "Hamis"],
+      ["Az RTO követelményének szigorodásával nagyobb megvalósítási költség áll szemben.", "Igaz"],
+      ["Az RTO fokozatai az időtartomány szerint: önműködő vagy kézi átállás (percek–néhány óra), forró tartalék telephely (12–36 óra), meleg tartalék (36–72 óra), hideg tartalék (72 óra–1 hét), beszerzés/kölcsönzés (1 hét fölött).", "Igaz"],
+      ["Az RPO fokozatai: szinkron adattükrözés (adatvesztés nincs), fél-szinkron tükrözés, párhuzamos készenléti adatbázis, távoli naplózás, adatbunker, hagyományos backup (8–24 óra).", "Igaz"],
+      ["A sikeres üzletmenet-folytonossági megoldás fő tényezői: vezetői elkötelezettség, hatékony és rendszeresen felülvizsgált terv, oktatás és gyakorlás.", "Igaz"],
+      ["Az üzletmenet-folytonságot fenyegetik a közüzemi zavarok, a természeti katasztrófák, a terrorcselekmények, az emberi hibák, a technológiai hibák és az ellenséges behatolás.", "Igaz"],
+      ["Az időszerűség azt mutatja meg, hogy mennyibe került az adat létrehozása.", "Hamis"],
+      ["Az összeillőség az adat avulásának mértékét jelenti.", "Hamis"],
+      ["Az épség azt méri, hogy az adatforrás mennyire megbízható.", "Hamis"],
+      ["A pontosság csak abszolút értékben (az adat mértékegységében) adható meg.", "Hamis"],
+      ["A felülírási hiba a ködös definíciók csoportjába tartozik.", "Hamis"],
+      ["A nem gyűjtött adat a helytelen értékek egyik fajtája.", "Hamis"],
+      ["A dummy érték akkor használatos, ha az adat minden kétséget kizáróan helyes és ellenőrzött.", "Hamis"],
+      ["Az RPO a katasztrófa és az alkalmazások újraindulása közötti megengedett idő.", "Hamis"],
+      ["Az RPO fokozatai közül a hagyományos backup biztosítja a nulla adatvesztést.", "Hamis"],
+      ["Az RTO követelményének szigorodása csökkenti a megvalósítás költségét.", "Hamis"],
+      ["A forró tartalék telephely helyreállítási ideje 72 óra és egy hét közötti.", "Hamis"],
+      ["Az elérhetőség nő, ha az átlagos javítási idő (MTTR) növekszik.", "Hamis"],
+      ["Az üzletmenet-folytonossági tervet elég egyszer elkészíteni, tesztelni és felülvizsgálni nem kell.", "Hamis"],
+      ["Kliens-szerver rendszerben a kliensgép a kritikus pont, mert azt sok felhasználó és folyamat közösen használja.", "Hamis"],
+      ["A vállalat egy szervezet, amely a tagjai, tehát emberek tevékenységén keresztül működik.", "Igaz"],
+      ["A szervezet nyílt rendszer: hatékonyságát a környezet – stratégia – struktúra – magatartás – teljesítmény kapcsolatrendszer vizsgálata alapján határozhatjuk meg.", "Igaz"],
+      ["A szervezet alapvető strukturális jellemzői: a munkamegosztás, a hatáskörmegosztás, a koordinációs eszközök és a konfiguráció.", "Igaz"],
+      ["A szervezeti koordinációs eszközök három csoportja a strukturális, a technokratikus és a személyorientált eszközök.", "Igaz"],
+      ["A strukturális koordinációs eszközök: hierarchia, projekt, team, bizottságok, törzskar, termékmenedzserek, mátrix-megoldások.", "Igaz"],
+      ["A technokratikus koordinációs eszközök: szabályok, szabályzatok, eljárások, tervek, programok, menetrendek, költségkeretek, pénzügyi tervek, elszámoló árak.", "Igaz"],
+      ["A hierarchia és a bizottságok technokratikus koordinációs eszközök.", "Hamis"],
+      ["A személyorientált koordinációs eszközök: konfliktusfeloldás, vezetőkiválasztás, szervezeti kultúra, belső értékrend, képzés.", "Igaz"],
+      ["A szervezeti kultúra és a képzés strukturális koordinációs eszköz.", "Hamis"],
+      ["A szervezeti alapformák: funkcionális, divizionális, mátrix, tenzor és duális szervezet.", "Igaz"],
+      ["A leggyakoribb szervezeti forma a funkcionális szervezet, amelyben függelmi, funkcionális (szakmai irányítási) és törzskari kapcsolatok különböztethetők meg.", "Igaz"],
+      ["A szervezeten belül szervezeti hierarchia van: mindenkinek van főnöke, aki utasíthatja, és akinek jelentést kell tennie.", "Igaz"],
+      ["A tevékenységeket, illetékességeket és felelősségeket szabályzatok írják le, például a szervezeti és működési szabályzat (SZMSZ) és a munkaköri leírások.", "Igaz"],
+      ["Az ISO 9000 szerinti működést jogszabály kötelezően előírja minden vállalat számára.", "Hamis"],
+      ["A bizonylat a dokumentumok különleges fajtája: kezelésére a számviteli és adótörvények tartalmaznak előírásokat.", "Igaz"],
+      ["A lineáris (egyvonalas) szervezetben minden beosztott egyetlen közvetlen felettestől kap utasítást.", "Igaz"],
+      ["A lineáris szervezeti forma előnye az egyszerűség, az áttekinthetőség, az alacsony költség és a kevés adminisztráció – hátránya a vezetők túlterheltsége és a szakosodás hiánya.", "Igaz"],
+      ["A szolgálati út betartása azt jelenti, hogy a beosztott a közbenső vezetők megkerülésével közvetlenül a vezérigazgatóhoz fordul.", "Hamis"],
+      ["A vállalatvezetés visszacsatolt rendszerként is felfogható: a teljesítmény mérése és a célokkal való összevetése alapján avatkoznak be.", "Igaz"],
+      ["A gamifikáció a munkavállalói elköteleződés növelésére, a tanulási hajlandóság erősítésére és tudásátadásra is használható, nem csak marketing célokra.", "Igaz"],
+      ["A gamifikációt kizárólag marketing célokra lehet alkalmazni.", "Hamis"],
+      ["A gamifikáció hatását a tézisgyűjtemény két közegben vizsgálta: vállalati és oktatási közegben.", "Igaz"],
+      ["A gamifikáció az elköteleződés és a motiváció fenntartásában pszichológiai hatásokra épít, például az áramlatélményre (flow).", "Igaz"],
+      ["A cost-center, a profit-center és az investment-center a funkcionális szervezet típusai.", "Hamis"],
+      ["A funkcionális szervezetben a törzskari kapcsolat a vezérigazgató és a beosztott közötti utasítási viszony.", "Hamis"],
+      ["A személyorientált koordinációs eszközök közé tartoznak a szabályzatok és a költségkeretek.", "Hamis"],
+      ["A többvonalas hatáskörmegosztásban a beosztott mindig egyetlen közvetlen felettestől kap utasítást.", "Hamis"],
+      ["A gamifikációs tézisgyűjtemény kizárólag oktatási közegben vizsgálta a gamifikáció hatását.", "Hamis"],
+      ["Mivel a szervezet nyílt rendszer, a környezet hatása elhanyagolható a hatékonyságára.", "Hamis"],
+      ["Az objektív információfelfogás szerint az információ abszolút és semleges.", "Igaz"],
+      ["Az OLAP-rendszerek nem relációs adatmodellen alapulnak.", "Igaz"],
+      ["Az Azure Cloud platform több mint 200 terméket és felhőalapú szolgáltatást foglal magába.", "Igaz"],
+      ["Az Azure a Google nyilvános szolgáltatása.", "Hamis"],
+      ["Az AWS a Google nyilvános számítási felhő-szolgáltatása.", "Hamis"],
+      ["A SaaS szoftverszolgáltatást jelent.", "Igaz"],
+      ["Az IaaS infrastruktúraszolgáltatást jelent.", "Igaz"],
+      ["A nyilvános felhő külső szolgáltató által üzemeltetett, szabadon elérhető szolgáltatás.", "Igaz"],
+      ["Felhőszolgáltatást venni olcsóbb, mintha az ember maga csinálna.", "Igaz"],
+      ["A vállalatok által használt üzleti alkalmazások nem érhetőek el felhőszolgáltatásként, csak a nem üzletiek.", "Hamis"],
+      ["A felhőszolgáltatások igénybevétele vállalati környezetben egy szolgáltatáskiszervezési formának tekinthető.", "Igaz"],
+      ["Az OLTP Online Transaction Processing-et jelent.", "Igaz"],
+      ["Az OLTP mozaikszó az Online Transaction Performance szavakat jelöli.", "Hamis"],
+      ["Az OLTP-vel az OLAP-hoz képest több műveletet és tranzakciót végeznek átlagosan óránként.", "Igaz"],
+      ["Az OLTP-rendszerek relációs adatmodellen alapulnak.", "Igaz"],
+      ["A tranzakció feldolgozó rendszerek részei az információs rendszereknek.", "Igaz"],
+      ["Az OLAP egy konkrét szoftver, programcsomag.", "Hamis"],
+      ["Egy OLAP rendszer adatforrásai heterogének is lehetnek.", "Igaz"],
+      ["OLAP-nál a dice az egyik művelet, amely szeletelést, részkocka kiválasztást, illetve projekciót és szelekciót hajt végre.", "Igaz"],
+      ["Az OLAP felgörgetés (roll-up) művelete csökkenti az egyik dimenzió felbontását.", "Igaz"],
+      ["Az OLAP lefúrás (drill-down) művelete megnöveli az egyik dimenzió felbontását.", "Igaz"],
+      ["Az átfúrás (drill across) műveletnél az OLAP-kocka felépítéséhez használt operatív adatokhoz tudunk hozzáfűzni, amelyek már nem az OLAP rendszertől, hanem maguktól a tranzakciós adatbázisokból érkeznek.", "Hamis"],
+      ["A pivot (rotate) során a forgatáskor a dimenziók száma nő.", "Hamis"],
+      ["A MOLAP-rendszerek az adatok tárolására a multidimenziós adatmodellt használják.", "Igaz"],
+      ["A ROLAP rendszer adatbázis típusa relációs, építőelemei ténytáblák és dimenzióelemek.", "Igaz"],
+      ["A relációs adatok indexelésével az adatelemzés hatékonysága romlik.", "Hamis"],
+      ["A döntéstámogató rendszerekben a teljesítménynövelés egyik praktikus módja az adatredukció.", "Igaz"],
+      ["Az adat olyan adat vagy ismeret, amely viselkedésünket befolyásolni képes.", "Hamis"],
+      ["Egy adatból gondolkodás vagy gépi feldolgozás útján új ismeretek és ezzel párhuzamosan újabb információk nyerhetők.", "Igaz"],
+      ["Az adatok tisztítása az információtartalmukból való leválasztását jelenti.", "Hamis"],
+      ["A rekordszintű hiba összefüggéseket sérthet.", "Igaz"],
+      ["Karakteres adatokból csonkolással új adat nyerhető.", "Hamis"],
+      ["Irányítószám, telefonszám (adatfajta kategóriában) azt jelenti, hogy csonkolással földrajzi közigazgatási körzetekre jellemző adat nyerhető.", "Igaz"],
+      ["Magyarországon az előfeldolgozás az elterjedt adathiba feltárási módszer.", "Hamis"],
+      ["Magyarországon a háttérfeldolgozásos adathiba feltárás a legjellemzőbb.", "Igaz"],
+      ["A háttérfeldolgozás beengedi a hibákat.", "Igaz"],
+      ["A háttérfeldolgozásos adathiba feltárás esetén előny, hogy mérhető a rendszer adatminősége.", "Igaz"],
+      ["Az előfeldolgozásos megoldás drágább, mint a háttérfeldolgozás.", "Igaz"],
+      ["Az előfeldolgozásos adathiba feltárás hátránya, hogy kisebb eséllyel kerül hiba a rendszerbe.", "Hamis"],
+      ["Adatminőség javításokat egy rendszerben csak algoritmikus úton végezhetünk.", "Hamis"],
+      ["Az inverz szabályok formai és tartalmi szabályok keverékei.", "Hamis"],
+      ["Adatvédelmi szempontból az eljárásos ellenőrzés adatfeldolgozási szinten valósul meg.", "Hamis"],
+      ["Adatvédelmi szempontból az eljárásos ellenőrzés elősegíti a minőséget és csökkenti a csalás, illetve a hibák esélyét.", "Igaz"],
+      ["A vékonykliens megoldásokra épülő vállalati információs rendszereknek nehézkesebb a telepítése, mint a vastagkliensre épülőknek.", "Hamis"],
+      ["A vékonykliens megoldások használata számos előnnyel rendelkezik a hagyományos vastagkliens megoldásokkal szemben.", "Igaz"],
+      ["A vastagkliens alapú vállalatirányítási rendszerek telepítése nehézkes.", "Igaz"],
+      ["A vastagkliens megoldásokra épülő vállalati információs rendszerek eseteként a folyamatos kapcsolat nélküli működés lehetőségét kínálják.", "Igaz"],
+      ["Egy üzleti célú alkalmazás rétegszerkezetének kialakítása során olyan rendszerfelbontásra törekszünk, hogy minden réteg transzparens legyen az összes felette elhelyezkedő réteg számára.", "Hamis"],
+      ["A rétegszerkezetnél arra törekszünk, hogy egy réteg takarja el a felette lévőt az alatta lévők elől.", "Hamis"],
+      ["Egy üzleti alkalmazás adatelérési rétegéhez kapcsolódó szervezeti réteget mediátornak nevezzük.", "Igaz"],
+      ["Az integrált információs rendszerek követelménye az egységes UI.", "Igaz"],
+      ["Az alkalmazásintegráció szükséges lehet az üzleti partnerek felé történő kapcsolatkialakítás esetén.", "Igaz"],
+      ["A komplex információs rendszer nem moduláris módon épül fel.", "Hamis"],
+      ["A legacy rendszerek régi, elavult rendszerek.", "Igaz"],
+      ["A legacy rendszerek jogi informatikai rendszerek.", "Hamis"],
+      ["Az ügyviteli rendszerek nem tartoznak a vállalati információs rendszerek közé.", "Hamis"],
+      ["A vállalati műveleteket támogató rendszerek közé tartoznak a műszaki tervező rendszerek (CAD).", "Igaz"],
+      ["A DRP feladata a kiesett erőforrások nélküli funkcionális működés biztosítása.", "Hamis"],
+      ["A BCP jelentése kimenet erőforrás visszaállítása, míg a DRP jelentése a kiesett erőforrások nélküli funkcionális működés.", "Hamis"],
+      ["Az RPO jelentése Recovery Point Objective.", "Igaz"],
+      ["Az RTO és RPO használatakor nem kell minimalizálni a pénzügyi veszteséget.", "Hamis"],
+      ["Üzletmenet folytonosság tervezés esetén RTO és RPO mellett fontos a veszteségek minimalizálása.", "Igaz"],
+      ["Az RTO és RPO értékek teljesítése mellett fontos, hogy be kell tartani a jogszabályokat.", "Igaz"],
+      ["A definíciója szerint a szervezet nem „emberek meghatározott céllal létrejött” csoportja.", "Hamis"],
+      ["A lineáris szervezetek egyszerűek, jól áttekinthetők és egyértelműek az alá- és fölérendeltségi viszonyok.", "Igaz"],
+      ["A lineáris szervezeti forma összetett és sok az adminisztráció.", "Hamis"],
+      ["A lineáris-funkcionális szervezeti forma esetén a törzskar kialakulásának célja a vezető túlterheltségének csökkentése és a szakmai színvonal növelése.", "Igaz"],
+      ["Az utasítások egységessége szerint mindenkinek csak egy fölérendeltje lehet.", "Igaz"],
+      ["A szervezet alapvető strukturális jellemzői közé tartozik a technokratikus jellemző (pl. szabályok, tervek, elszámoló árak).", "Igaz"],
+      ["A centralizált hatáskörök leadása (decentralizáció) előnyös a munkavállalói elégedettség, a kreativitás és az elkötelezettség növelésére.", "Igaz"],
+      ["A döntéshozatali hierarchia és információigény szerint a stratégiai vezetők problémaszerkezete közepesen struktúrált.", "Hamis"],
+      ["Az aktív döntéstámogató rendszerek döntési vagy megoldási javaslatokat is generálnak.", "Igaz"],
+      ["Információs rendszer fő összetevői: Ember (döntéshozó), Rendszerezett információ, Technikai apparátus (HW, SW).", "Igaz"],
+      ["Információs technológiával működő rendszerekkel szemben funkcionális követelmény az ember-gép kapcsolat módja.", "Igaz"],
+      ["A vállalatirányítási rendszerek moduláris felépítésűek.", "Igaz"],
+      ["Az SAP rendszerek leggyakoribb moduljai: Adatbázis, alapprogram, MM, PP.", "Hamis"],
+      ["Az SAP rendszer alapmoduljai közé tartozik a kontrolling.", "Igaz"],
+      ["Az ABAP Workbench egy Microsoft NAV fejlesztésű platform.", "Hamis"],
+      ["Egy vállalatirányítási rendszer folyamattesztelésének a célja az, hogy feltárja a rendszer teljesítőképességeit a válaszidők és az átbocsátóképesség tekintetében.", "Hamis"],
+      ["Integrált vállalatirányítási rendszerrel kapcsolatosan nem követelmény, hogy segítse a rövid és középtávú tervezést.", "Hamis"],
+      ["ERP-vel szembeni egyik követelmény a redundancia kizárása.", "Igaz"],
+      ["Egy beszerzési szervezetet nem kell minden esetben hozzárendelni egy vállalathoz (company code).", "Igaz"],
+      ["Egy beszerzési szervezetet (purchasing organization) minden esetben hozzá kell rendelni egy vállalathoz (company code).", "Hamis"],
+      ["Az átkönyvelés (transfer posting) nem jár feltétlenül fizikai anyagmozgatással.", "Igaz"],
+      ["Az átkönyvelés (transfer posting) mindig fizikai anyagmozgással jár.", "Hamis"],
+      ["Az anyagtörzsben (material master) rögzített alapadatok (basic data) alkalmazhatóak a teljes vállalatra (client).", "Igaz"],
+      ["Az anyagtörzs (material master) minden beállítása releváns az anyagtervezés (material planning) szempontjából.", "Hamis"],
+      ["Egy értékesítési szervezet (sales organization) csak egy vállalathoz (company code) tartozhat.", "Igaz"],
+      ["Egy értékesítési szervezet (sales organization) több vállalathoz (company code) is tartozhat.", "Hamis"],
+      ["A tervrendelésből (planned order) gyártási megrendelés (production order) képezhető.", "Igaz"],
+      ["Gyártási megrendelésből (production order) tervrendelés (planned order) képezhető.", "Hamis"],
+      ["Az anyagtörzsben (material master) a retrográd kivét (backflush) beállításának hatására az anyagmozgás automatikusan könyvelődik, amikor a gyártási megbízás visszajelzésre kerül (production order confirmation).", "Igaz"],
+      ["Az anyagtörzsben (material master) a retrográd kivét (backflush) beállításának hatására a készletszint mindig optimális lesz.", "Hamis"],
+      ["A kiszállítási pontot (shipping point) üzemhez (plant) lehet rendelni.", "Igaz"],
+      ["Egy kiszállítási pontot (shipping point) raktárhelyhez (storage location) lehet rendelni.", "Hamis"],
+      ["A darabjegyzék (Bill of material) létrehozása és karbantartása többszintű darabjegyzék formájában is történhet.", "Igaz"],
+      ["A darabjegyzék (bill of material) létrehozása és karbantartása csak egyszintű darabjegyzék (single-level BOM) formájában történhet.", "Hamis"],
+      ["A műveleti tervet (routing) mintának használják fel a gyártási vagy sorozatgyártási feladatoknál.", "Igaz"],
+      ["Az SD (Sales and Distribution) modul használata esetén legalább egy részleg (division) felvétele kötelező.", "Igaz"],
+      ["Egy költségszámítási körhöz (controlling area) több vállalat (company code) is rendelhető.", "Igaz"],
+      ["Az információs rendszer erőforrásai: eszközök, emberek, szabványok és eljárások.", "Igaz"],
+      ["A hazai informatikai hálózat váltóáramról megy.", "Igaz"],
+      ["Az anyagtörzs (material master) nem minden beállítása releváns az anyagtervezés (material planning) szempontjából.", "Igaz"],
+      ["A technológiai műveleti terv (routing) a termelési folyamat egyes műveleteit írja le.", "Igaz"],
+      ["A beszerzési információs rekordok (purchase info records) az egyes anyagokkal kapcsolatos meghatározott szállítókra vonatkozó beszerzési adatait tartalmazzák.", "Igaz"],
+      ["A felhasználásvezérelt diszpozíció (consumption-based planning) típusú eljárások alapvetően az anyag múltbeli fogyasztásán alapulnak.", "Igaz"],
+      ["Egy szállítói rekord létrehozásakor a beszerzéshez és a könyveléshez vonatkozóan nem kell minden releváns adatot egy lépésben megadni.", "Igaz"],
+      ["Az SD (sales and distribution) modul használata esetén legalább egy értékesítési csatorna (distribution channel) létrehozása kötelező.", "Igaz"],
+      ["Csak olyan termék értékesíthető, amelyik van raktáron.", "Hamis"],
+      ["Olyan termék is értékesíthető, mely nincs raktáron jelenleg.", "Igaz"],
+      ["Csak olyan termék értékesíthető, amelyik szerepel az anyagtörzsben.", "Igaz"],
+      ["Olyan termék is értékesíthető, ami nem szerepel az anyagtörzsben, mivel lehetőség van annak felvitelére még a számla kiegyenlítése előtt.", "Hamis"],
+      ["A gyártási megrendelés visszavonható.", "Igaz"],
+      ["A gyártási megrendelés visszavonhatatlan.", "Hamis"],
+      ["Lineáris szervezetnél: egyszerű kapcsolatok, alacsony költség.", "Igaz"],
+      ["Lineáris szervezetnél: egyszerű kapcsolatok, magas költségek.", "Hamis"],
+      ["A beszerzési információs rekordok (purchasing info records) a darabjegyzék (BOM) és a műveleti jegyzék (routing) megfelelő elemeit kapcsolja össze a beszerzés vonatkozásában.", "Hamis"],
+      ["A különböző diszpozíciós eljárások az SAP-rendszerben a különböző kontrolling eszközök alkalmazását definiálják.", "Hamis"],
+      ["Az anyagtörzsben (material master) rögzített alapadatok (basic data) nem alkalmazhatók a teljes vállalatcsoportra (client).", "Hamis"],
+      ["Az információ olyan adat vagy ismeret, amely viselkedésünket befolyásolni képes.", "Igaz"],
+      ["Minden információ adat, de nem minden adat információ.", "Igaz"],
+      ["Az információnak a rendszer szempontjából nincs kulcsszerepe az időben meghozott döntésekben.", "Hamis"],
+      ["A vállalat szempontjából információnak számít minden bizonytalanságot csökkentő új ismeret.", "Igaz"],
+      ["Adatnak nevezzük a számokkal leírható dolgokat, melyek számítástechnikai eszközökkel rögzíthetők, feldolgozhatók és megjeleníthetők.", "Igaz"],
+      ["A MÁV-START által fejlesztett Elvira elnevezésű menetrendrendszer egy információs rendszer.", "Igaz"],
+      ["Az információs rendszerek alapvető feladata, hogy a döntéshozókat ellássa a vállalat működése szempontjából célszerű döntések meghozatalához szükséges információkkal.", "Igaz"],
+      ["Az információs rendszer célja az információk összegyűjtése úgy, hogy közben a vállalat számára egy információs többletértéket biztosítson.", "Igaz"],
+      ["Információs rendszer technikai megközelítéséből az információk bevétele, tárolása, feldolgozása, rendelkezésre bocsátása, kiadása.", "Hamis"],
+      ["A vezetőket támogató rendszerek kategóriájába tartoznak a döntéstámogató rendszerek.", "Igaz"],
+      ["A döntéstámogató rendszerek vállalati műveleteket támogató rendszerek.", "Hamis"],
+      ["Az adatbeviteli rendszerek és a műszaki tervező rendszerek (CAD) vállalati műveleteket támogató rendszerek.", "Igaz"],
+      ["Vállalati műveleteket támogató rendszerek az adatbeviteli rendszerek (RFID, vonalkód, QR).", "Igaz"],
+      ["Az AVIR egy adattár alapú vezetői információs rendszer a magyar felsőoktatásban.", "Igaz"],
+      ["A vállalatok az operatív működést képező feladatok kiszolgálására tipikusan döntéstámogató rendszereket alkalmaznak.", "Hamis"],
+      ["Az adatforrások közül kétféle forrást különböztetünk meg: külső és belső forrásokat.", "Igaz"],
+      ["Az adatok forrásai szerint a sajtó, a hatóságok és a piackutató cégek külső források.", "Igaz"],
+      ["Az adatok forrásai szerint a sajtó, a hatóságok és a piackutató cégek belső források.", "Hamis"],
+      ["Az adatok forrásai szerint az eladási helyek, a saját adatbankok és a központok külső források.", "Hamis"],
+      ["A szöveg adatfajtát a feldolgozási módjuk szerint szövegfeldolgozási célra használhatjuk.", "Igaz"],
+      ["A kép adatfajta a feldolgozási módja szerint felhasználható honvédelmi, felderítési, földrajzi, mezőgazdasági, környezetvédelmi és gyógyászati célra.", "Igaz"],
+      ["Az adatminőség jellemzői közé tartozik a tartalom, a pontosság és az időszerűség is.", "Igaz"],
+      ["Az összefüggésekből eredő hiba a rekordon belüli és rekordok közötti hiba, a duplikáció és a „dummy” értékek.", "Igaz"],
+      ["Az összefüggésekből eredő hiba a forma, az értékkészleten kívül eső hiba és a matematikai helytelenség.", "Hamis"],
+      ["Mezőszintű adathiba például az értékkészlet megsértése (150 év feletti életkor).", "Igaz"],
+      ["Egy adatminőség-felmérést követően maradhatnak fel nem tárt hibák a rendszerben.", "Igaz"],
+      ["Az adatszabványok olyan szabályszerűségek, amelyek teljesülését elvárjuk egy adattól.", "Hamis"],
+      ["Az adatszabványok olyan megegyezések, szabályszerűségek, amelyek az ismeretek tartalmát és megjelenítési formáját szabályozzák.", "Igaz"],
+      ["Az adatszabványok nem szabályozzák az adat megjelenítési formáját.", "Hamis"],
+      ["A tartalmi adatszabály matematikai szabály.", "Hamis"],
+      ["A matematikai szabályok közé soroljuk a konzisztencia-ellenőrző szabályokat.", "Igaz"],
+      ["A kevert szabály formai és tartalmi szabályok keveréke.", "Igaz"],
+      ["Inverz adatszabvány-típus, ha helyes értékre állítjuk fel a szabályt.", "Hamis"],
+      ["Magyarországon nem a háttérfeldolgozásos adathiba-feltárás a legjellemzőbb.", "Hamis"],
+      ["Háttérfeldolgozásos adathiba-feltárás esetén előny, hogy bármelyik rendszerhez csatolható, átalakítás nélkül.", "Igaz"],
+      ["Háttérfeldolgozásos adathiba-feltárás esetén előny, hogy beengedi a hibákat.", "Hamis"],
+      ["Előfeldolgozásos adathiba-feltárás hátránya, hogy össze kell szervezni a megfelelő alapfolyamatokkal.", "Igaz"],
+      ["Az online megoldású adathiba-feltárás előnye, hogy nem költséges.", "Hamis"],
+      ["Komplex információs rendszerek kritériuma az egy adatbázison keresztül történő információcsere.", "Igaz"],
+      ["Komplex információs rendszerek kritériumai közé tartozik a duplikáció kizárása, a felhasználói jogosultsági rendszer, az egységes user interface és a vállalati igény kielégítése.", "Igaz"],
+      ["Az ERP-vel (integrált vállalatirányítási rendszerrel) szemben követelmény a jogosultságnak megfelelő hozzáférés.", "Igaz"],
+      ["Az információs technológiával működő rendszerekkel szemben funkcionális követelmény a tárolás módja.", "Igaz"],
+      ["Az információs technológiával működő rendszerekkel szemben funkcionális követelmény az adatfeldolgozási feladat (algoritmusok).", "Igaz"],
+      ["Az információs technológiával működő rendszerekkel szemben funkcionális követelmény a külső, belső fenyegetések elleni védelem.", "Hamis"],
+      ["Adatvédelmi szempontból a rendszerszintű ellenőrzés adatfeldolgozási szinten valósul meg.", "Igaz"],
+      ["Adatvédelmi szempontból az eszközös ellenőrzés fizikai védelmi szinten valósul meg.", "Igaz"],
+      ["A DRP feladata a kiesett erőforrások visszaállításának biztosítása.", "Igaz"],
+      ["Az RTO és RPO használatakor a kieső időnek minimálisnak kell lennie.", "Igaz"],
+      ["Az RTO és RPO használatakor nem kell betartani a jogszabályokat.", "Hamis"],
+      ["Az RTO és RPO értékek teljesítése mellett fontos, hogy egyszerű mechanizmusokat kell tervezni baj esetére.", "Igaz"],
+      ["Az RTO és RPO értékek teljesítése mellett ki kell dolgozni a normál működéshez való visszatérés szabályait.", "Igaz"],
+      ["Az üzletmenet-folytonosság tervezés két hatékonysági mutatója az RTO és az RPO.", "Igaz"],
+      ["A centralizáció biztosítja az egységes vezetői akarat érvényesítését, az erőforrások racionális hasznosítását.", "Igaz"],
+      ["A döntéshozatali hierarchia és információigény szerint a taktikai vezetés problémaszerkezete közepesen strukturált.", "Igaz"],
+      ["A döntéshozatali hierarchia és információigény szerint az operatív vezetés problémaszerkezete jól strukturált.", "Igaz"],
+      ["A döntéshozatali hierarchia és információigény szerint a stratégiai vezető problémaszerkezete jól strukturált.", "Hamis"],
+      ["A szervezetek kialakítását befolyásoló környezeti tényezők: sokféleség, vertikalitás, összetettség.", "Hamis"],
+      ["A szervezetek kialakítását befolyásoló környezeti tényezők: piac, tudományos-technikai tényezők, szervezetközi kapcsolatok.", "Igaz"],
+      ["A szervezetek kialakítását befolyásoló tagi tényezők: szakmai felkészültség, vezetési ismeretek, tekintély.", "Igaz"],
+      ["A szervezetek kialakítását befolyásoló vállalati adottságok: méret, eredet, telepítettség.", "Igaz"],
+      ["A szervezetek kialakítását befolyásoló tagi jellemzők: tartósság, újdonságtartalom.", "Hamis"],
+      ["A szervezet alapvető strukturális jellemzői közül a technokratikus eszközök a koordinációs eszközök közé tartoznak.", "Igaz"],
+      ["A szervezet alapvető strukturális jellemzői közül a strukturális és a személyorientált eszközök a koordinációs eszközök közé tartoznak.", "Igaz"],
+      ["Egy szervezetben a vezetői irányítás megléte nem fontos, sőt elhanyagolható.", "Hamis"],
+      ["Lineáris-funkcionális szervezeti forma esetén a törzsegységek szakértői véleményt alkotnak, és utasítási joguk is van.", "Hamis"],
+      ["A rétegek a feladatot jól definiált, kisebb modulokra bontják.", "Igaz"],
+      ["Az elosztott rendszerek számos, egymástól függetlenül működő, lazán csatolt alkotóelemből épülnek fel.", "Igaz"],
+      ["A laza csatolásnak az az előnye, hogy az elemek önmagukban is működőképesek, így nem őrzik meg függetlenségüket.", "Hamis"],
+      ["A vállalati alkalmazásintegráció az adatintegritás megfelelőségéért felel.", "Igaz"],
+      ["A legacy rendszerek rendszerint fontos szerepet játszanak az adott vállalkozások működésében.", "Igaz"],
+      ["A vállalatirányítási rendszerek bimoduláris felépítésűek.", "Hamis"],
+      ["A dobozos üzleti alkalmazások olyan szoftvertermékek, amelyek telepítőkészletét a vállalatok CD, DVD vagy Blu-ray lemezek formájában vásárolhatják meg.", "Hamis"],
+      ["Egy vastagkliens megoldásokra épülő vállalati információs rendszer biztonsági szempontból kedvezőbb, mint egy vékonykliensre épülő.", "Hamis"],
+      ["Az Azure a Microsoft nyilvános számításifelhő-szolgáltatása.", "Igaz"],
+      ["Az Azure az SAP nyilvános számításifelhő-szolgáltatása.", "Hamis"],
+      ["A magánfelhők jellemzője, hogy tulajdonosi szerkezetük legalább több mint 50%-ban magánkézben van.", "Hamis"],
+      ["Egy vállalatirányítási rendszer folyamattesztelésének a célja, hogy nem a feldolgozás sebességét, hanem az üzleti folyamatok helyességét és teljességét ellenőrizzük.", "Igaz"],
+      ["A keresztülfúrás (drill-through) műveletnél az OLAP-kocka felépítéséhez használt operatív adatokhoz tudunk hozzáfűzni, amelyek már nem az OLAP-rendszertől, hanem maguktól a tranzakciós adatbázisokból érkeznek.", "Igaz"],
+      ["Az átfúrás (drill across) művelet az OLAP-kockák közötti elemzést teszi lehetővé, vagyis olyan esetekben alkalmazható, amikor több ténytábla kapcsolódik a közös dimenziós adatokhoz.", "Igaz"],
+      ["Az üzleti intelligencia kifejezetten az operatív adatbázisok intelligens működésére fókuszáló terület.", "Hamis"],
+      ["A transzformációs fázis az adatokat olyan közös alakra hozza, amely lehetővé teszi a döntéstámogató rendszerek lényegi feldolgozó algoritmusainak minél hatékonyabb futtatását.", "Igaz"],
+      ["A gamification megközelítésnek pszichológiai vonatkozásai is vannak.", "Igaz"],
+      ["A gamification játéktervezési elemek használatát jelenti nem-játékos környezetben.", "Igaz"],
+      ["A játékosítás kizárólag játékos környezetben alkalmazható.", "Hamis"],
+      ["A gamification játéktervezési elemek használatát jelenti játékos környezetben.", "Hamis"],
+      ["A gamifikáció nem a játékkonzolok ember-gép interakcióinak számítógépes környezetbe történő átültetését jelenti.", "Igaz"],
+      ["A gamification megközelítésnek nincsenek pszichológiai vonatkozásai.", "Hamis"],
+      ["A gamifikáció lényege, hogy játékkonzolokon használt ember-gép interakciókat adoptálnak PC-s környezetbe.", "Hamis"],
+      ["A strukturális koordináció a szabályok és szabályzatok betartását követeli meg.", "Hamis"],
+      ["Egy szervezet koordinációja, ha struktúrális, az a szabályok, szabályzatok betartását követeli meg.", "Hamis"],
+      ["A lineáris szervezeti formában magasak a költségek, és sok az adminisztráció.", "Hamis"],
+      ["A szolgálati út biztosítja, hogy az utasítások lefelé, az információk pedig felfelé minden egységet elérjenek.", "Igaz"],
+      ["RTO jelentése: Recovery Time Objective.", "Igaz"],
+      ["Ha történik egy erőforrásmegszűnés, akkor az RTO-n múlik, hogy mennyi idő alatt tudom helyreállítani a rendszert.", "Igaz"],
+      ["Üzletmenet-folytonosság tervezés esetén az RTO a katasztrófa bekövetkezése (leállás) utáni összes számítógépes alkalmazás újraindulási ideje.", "Igaz"],
+      ["Az RPO (Recovery Point Objective) azt adja meg, hogy az alkalmazásokat milyen konzisztens állapotba kell visszaállítani, vagyis mekkora adatvesztés fogadható el.", "Igaz"],
+      ["Karakteres adatokkal minden aritmetikai művelet elvégezhető.", "Hamis"],
+      ["A hibás bemeneti adatok hatásának nincs nagy jelentősége hibás adatkezelés esetén.", "Hamis"],
+      ["A Garbage in garbage out hatásnak nincsen nagy jelentősége hibás adatkezelés esetén.", "Hamis"],
+      ["Adatminőség tekintetében az a megbízhatóség az adatforrást minősítő tényező.", "Igaz"],
+      ["A hibás adatminőség kapcsán a ködös definíció üres értéket jelent.", "Hamis"],
+      ["Jellegzetes hibás adatminőség kapcsán ködös definicióként értendő az üres érték.", "Hamis"],
+      ["A helyettesítő érték azt jelenti, hogy valamelyik adatból duplikáció van jelen.", "Hamis"],
+      ["A Dummy érték jelenti, ha valamelyik adatból duplikáció van jelen.", "Hamis"],
+      ["Egységnyi munkával 90%-os pontosság érhető el.", "Igaz"],
+      ["Vezetői jelentéseknél csak 3-4%-os eltérés engedhető meg.", "Hamis"],
+      ["A GIGO („garbage in, garbage out”) elv szerint a hibás bemeneti adatból hibás eredmény születik, ezért az adatminőség a döntések minőségét is meghatározza.", "Igaz"],
+      ["A garbage in garbage out jelentése, hogy rossz adatokból csak rossz adatok nyerhetőek ki.", "Igaz"],
+      ["A helytelen értékek közé tartozik a hibásan bevitt (akár szándékosan hibás) adat, a felülírási hiba, az elavult kód használata, a hibásan gyűjtött adat (például időzóna figyelmen kívül hagyása) és a hibás adatforrás-beállítás.", "Igaz"],
+      ["A formai adatszabvány az adatok megjelenési formáját (formátum, kódolás, mértékegység) szabályozza.", "Igaz"],
+      ["A felhőszolgáltatás hálózaton keresztül konfigurálható, közös használatú erőforrásokat tesz elérhetővé.", "Igaz"],
+      ["A felhőszolgáltatásokra jellemző a virtualizált erőforrások használata.", "Igaz"],
+      ["A nyilvános felhők szolgáltatói ügyfelek sokaságát célozzák meg.", "Igaz"],
+      ["A felhőalapú szolgáltatás nem tesz közös erőforrásokat konfigurálható módon elérhetővé hálózaton keresztül.", "Hamis"],
+      ["A PaaS alkalmazásszolgáltatást jelent.", "Hamis"],
+      ["A felhőszolgáltatásokra nem jellemző virtualizált erőforrások használata.", "Hamis"],
+      ["A nyilvános felhők szolgáltatói nem célozzák ügyfelek sokaságának kiszolgálását.", "Hamis"],
+      ["A felhőszolgáltatások egyik fő vonzereje az alacsony kezdeti befektetés.", "Igaz"],
+      ["Felhőszolgáltatásnál vonzó a kezdeti alacsony befektetés.", "Igaz"],
+      ["A SaaS-nél az ügyfél saját gépeket és saját szoftvereket vásárol és karbantart.", "Hamis"],
+      ["A komponensalapú rendszerek feketedoboz-jellegű (black box) újrafelhasználás lehetőségével rendelkeznek.", "Igaz"],
+      ["A kliens-szerver modellben a szerver- és a kliensmodulok általában különböző számítógépekre kerülnek.", "Igaz"],
+      ["A rétegszerkezetben bármelyik réteg közvetlenül kommunikálhat az összes többi réteggel.", "Hamis"],
+      ["Háromrétegű architektúrában az üzleti logika réteg tart kapcsolatot a felhasználóval.", "Hamis"],
+      ["A vállalati információs rendszerek esetében a hagyományos vastagkliens megoldások használata szinte csak előnnyel rendelkezik a vékonykliens megoldásokkal szemben.", "Hamis"],
+      ["A komponensalapú rendszerek nem rendelkeznek feketedoboz-jellegű (black box) újrafelhasználás lehetőséggel.", "Hamis"],
+      ["A kliens-szerver modellben a szerver- és kliensmodulok általában azonos számítógépekre kerülnek.", "Hamis"],
+      ["A rétegszerkezet kialakításakor arra törekszünk, hogy minden réteg csak közvetlen szomszédaival kapcsolódjon.", "Igaz"],
+      ["A háromrétegű architektúrában nem az üzleti logika rétege tart kapcsolatot a felhasználóval.", "Igaz"],
+      ["A vállalati információs rendszerek esetében a hagyományos vastagkliens megoldások használata nem csak előnnyel rendelkezik a vékonykliens megoldásokkal szemben.", "Igaz"],
+      ["A rendszer-architektúrák közötti fő koncepciós különbséget a centralizáltság mértéke adja.", "Igaz"],
+      ["A kliens-szerver alapú rendszerekben a kommunikációt tipikusan a kliens kezdeményezi, a szerver alaphelyzetben csupán várakozik a bejövő kérésre.", "Igaz"],
+      ["A kliens-szerver modellben a kommunikációt tipikusan a szerver kezdeményezi, a kliensek várakoznak.", "Hamis"],
+      ["A rétegszerkezetben minden réteg külön egységet alkot, amely a többi rétegtől függetlenül tervezhető és implementálható.", "Igaz"],
+      ["Háromrétegű architektúrában az adatelérési réteg tartja a kapcsolatot a felhasználóval.", "Hamis"],
+      ["A vállalatirányítási rendszerek a többi alkalmazáshoz hasonlóan háromrétegű architektúrát követnek.", "Igaz"],
+      ["Az SAP-architektúra alapját képező NetWeaver egy szolgáltatásorientált alkalmazás- és integrációs platform.", "Igaz"],
+      ["A vállalati alkalmazások alapvetően rétegszerkezetűek, és az integráció jellemzői aszerint térnek el, hogy melyik rétegben végzik: adatelérési, API-, metódus- vagy felhasználói felület szinten.", "Igaz"],
+      ["A vállalati alkalmazások között megvalósított integráció jellemzői eltérnek aszerint, hogy azt melyik rétegben végzik el.", "Igaz"],
+      ["Az OLAP-rendszerek jellemzően olvasásra vannak optimalizálva.", "Igaz"],
+      ["A multidimenzionális adatmodell dimenziós adatai hierarchiába rendezhetők.", "Igaz"],
+      ["A dokumentummenedzsment- és vállalati tartalomkezelő rendszerek funkcionalitása azonos.", "Hamis"],
+      ["A tudásmenedzsment rendszerek nem tekinthetőek a vállalatirányítási rendszerek egyik típusának.", "Igaz"],
+      ["Az üzleti intelligencia (BI) a döntésekhez szükséges adatok feltárását, összesítését és elemzését végző eszközök gyűjtőneve – az operatív és a döntéstámogató rendszerek együttese.", "Igaz"],
+      ["Az adattárház frissítésalapú integrációt valósít meg: az adatai nem naprakészek, csupán bizonyos késleltetéssel, az utolsó frissítésig tükrözik a vállalat állapotát.", "Igaz"],
+      ["A klasszikus OLAP-megközelítésben az adattárházak adatai nem naprakészek, csupán bizonyos késleltetéssel tükrözik a vállalat állapotát.", "Igaz"],
+      ["Az adattárház mindig valós idejű, naprakész képet ad a vállalat pillanatnyi állapotáról.", "Hamis"],
+      ["Az adatbányászati projektek időigényének átlagosan mintegy 70%-át az adatelőkészítési lépés teszi ki.", "Igaz"],
+      ["Az OLAP nem egy konkrét termék, hanem olyan adatfeldolgozó rendszerek közös elnevezése, amelyek adattárolással, adatábrázolással és statisztikai feldolgozással kapcsolatos koncepciókat foglalnak magukba.", "Igaz"],
+      ["Az elforgatás (pivot) csak a megjelenítést érinti: a koordinátatengelyek sorrendjét vagy irányát cseréli fel.", "Igaz"],
+      ["Az adatintegráció lényege, hogy a különböző forrásokból származó adatokat egy helyre csoportosítjuk és azonos interfészen keresztül hozzáférhetővé tesszük.", "Igaz"],
+      ["Az OLAP rendszerek jellemzően írásra vannak optimalizálva.", "Hamis"],
+      ["Az integrált vállalatirányítási rendszerek bevezetése során nem szükséges a szoftvert az adott vállalat igényeire testre szabni, mivel az integráltságból adódóan ez már korábban meg lett valósítva.", "Hamis"],
+      ["A „best practice” jellegű üzleti folyamatok az egyes területek legjobb üzleti gyakorlatának megfelelő folyamatokat jelentik.", "Igaz"],
+      ["Egy vállalatirányítási rendszer teljesítménytesztelésének célja az, hogy megvalósítja-e a specifikációban foglalt funkciókat.", "Hamis"],
+      ["Az SAP Business Suite elsősorban a kisvállalatok számára készült egyszerű alkalmazás.", "Hamis"],
+      ["A szigetszerű alkalmazások a vállalati információs rendszerek területén nem az olyan vállalatirányítási rendszereket jelölik, amelyek rendelkeznek EDI (Electronic Data Interchange) komponenssel.", "Igaz"],
+      ["Az integrált vállalatirányítási rendszerek bevezetése során szükséges lehet a szoftvert az adott vállalat igényeire testre szabni.", "Igaz"],
+      ["A „best practice\" jellegű folyamatok nem a legjobb üzleti gyakorlatnak felelnek meg.", "Hamis"],
+      ["A teljesítménytesztelés célja nem a specifikációban szereplő funkciók megvalósulásának ellenőrzése.", "Igaz"],
+      ["Az SAP ERP Business Suite elsősorban nem a kis- és középvállalatokat célozza.", "Igaz"],
+      ["A szigetszerű alkalmazások a vállalati információs rendszerek területén az olyan vállalatirányítási rendszereket jelölik, amelyek nem rendelkeznek EDI (Electronic Data Interchange) komponenssel.", "Hamis"],
+      ["Az integrált vállalatirányítási rendszerekkel szemben nem követelmény a redundancia kizárása.", "Hamis"],
+      ["A vállalatok az operatív működést képező feladatok kiszolgálása tipikusan tranzakciófeldolgozó rendszereket alkalmaznak.", "Igaz"],
+      ["A DSS-rendszerek a döntési folyamat informatikai támogatását szolgáló rendszerek.", "Igaz"],
+      ["A felhasználói kapcsolat szerint léteznek passzív, aktív és kooperatív döntéstámogató rendszerek.", "Igaz"],
+      ["Az operatív rendszerek lényege az, hogy az összegyűjtött bemeneti adatokat olyan formára hozzák, amely a felhasználók számára megkönnyíti az adott helyzet megfelelő értékelését.", "Hamis"],
+      ["A vállalatok az operatív működést képező feladatok kiszolgálása tipikusan nem tranzakciófeldolgozó rendszereket alkalmaznak.", "Hamis"],
+      ["A DSS-rendszerek nem a döntési folyamat informatikai támogatására szolgálnak.", "Hamis"],
+      ["Az operatív rendszereknek nem az a lényege, hogy az összegyűjtött bemeneti adatokat olyan formára hozzák, amely a felhasználók számára megkönnyíti az adott helyzet megfelelő értékelését.", "Igaz"],
+      ["Az együttműködési rendszerek, és a műszaki tervező rendszerek (CAD), nem sorolhatók a vállalati műveleteket támogató rendszerek közé.", "Hamis"],
+      ["Vezetőket támogató rendszerek kategóriába tartoznak a vezetői információs rendszerek.", "Igaz"],
+      ["A döntéstámogató rendszerek a stratégiai döntéshozatalhoz kapcsolódó igényeket elégítik ki.", "Igaz"],
+      ["Az objektív információfelfogás szerint az információ nem abszolút és nem semleges.", "Hamis"],
+      ["Az információ lényegében az adatok jelentése, vagyis az adatok értelmezése valamilyen (például egyéni, vállalati vagy szervezeti) tudás kontextusában.", "Igaz"],
+      ["Egy rendszer nem lehet egy nagyobb rendszer része.", "Hamis"],
+      ["Az adat lényegében az információk jelentése, vagyis az információk értelmezése valamilyen (például egyéni, vállalati vagy szervezeti) tudás kontextusában.", "Hamis"],
+      ["Egy rendszer maga is része lehet egy nagyobb rendszernek.", "Igaz"],
+      ["Információnak nevezzük, a valóságra vonatkozó tapasztalatokat, általánosításokat, fogalmakat.", "Hamis"],
+      ["Az információs rendszer technikai megközelítésből az adatok bevitelét, tárolását, feldolgozását és rendelkezésre bocsátását jelenti.", "Igaz"],
+      ["Az információs rendszer részei a tárolást és szolgáltatást végző személyek, de nem részei a technikai eszközök.", "Hamis"],
+      ["Az információs rendszernek csak az a célja, hogy információs többletértéket biztosítson a vállalatnak.", "Hamis"],
+      ["Az adat nyers tény, amely önmagában nem hordoz jelentést.", "Igaz"],
+      ["A rendszer egymással összefüggő elemek halmaza, amelyek egyetlen egészet alkotnak.", "Igaz"],
+      ["Az információs rendszer minden folyamata szükségszerűen automatizált.", "Hamis"],
+      ["A tágabb értelemben vett információs rendszer a környezetre, a belső működésre és a környezettel folytatott tranzakciókra vonatkozó információk begyűjtését, feldolgozását, tárolását és szolgáltatását végző személyek, tevékenységek és technikai eszközök összessége.", "Igaz"],
+      ["A formai adatszabvány az ismeretek megjelenési formáját szabályozza, az RTO pedig a helyreállítási idő célértékét jelenti.", "Igaz"],
+      ["A minőség egy adott célra való alkalmasságot jelent: a vállalati információs rendszerben adatonként adható meg, milyen minőségi követelményeknek kell eleget tennie.", "Igaz"],
+      ["Az adatminőség adatonként adható meg, és csak egy adott célra való alkalmasságot jelent.", "Hamis"],
+      ["Karakteres adatokkal semmiféle művelet nem végezhető, maximum rendezni tudjuk őket (pl. ABC).", "Igaz"],
+      ["OLAP-rendszerekben a nyílt interneten vagy bérelt vonali hálózaton online módon történik az adatok egyfajta valós idejű feldolgozása.", "Igaz"],
+      ["A dummy érték ál- vagy helyettesítő érték, amelyet akkor írnak a mezőbe, ha a valós adat nem ismert vagy nem megadható.", "Igaz"],
+      ["A Dummy érték lényege, hogy ez egy mesterséges vagy álváltozó, melynek értéke 0 vagy 1 lehet.", "Igaz"],
+      ["A hibakiszűrés ráfordításigénye és a pontosság között egyenes arányosság van.", "Igaz"],
+      ["Egy virtuális gép formájában elérhető hardver és operációs rendszer szolgáltatás infrastruktúraszolgáltatásnak tekinthető.", "Igaz"]
+    ];
+
+    const EXAM_SIZE = 50;
+    const EXAM_DURATION_SEC = 25 * 60; // 25 perc
+    const STORAGE_KEY_MASTERED = "vir_gyakorlo_mastered_indices_v2";
+
+    // Állapot
+    let bonusPoints = 6;
+    let instantFeedback = false;
+    let dontSaveSeen = false;
+    let currentExam = []; // [{ bankIdx, q, a }]
+    let userAnswers = []; // ['Igaz' | 'Hamis' | null]
+    let currentIndex = 0;
+    let isRetryWrongMode = false;
+    let currentReviewFilter = "all";
+    let lastExamIndices = new Set();
+
+    // Timer állapot
+    let timerInterval = null;
+    let examStartMs = 0;
+    let examEndMs = 0;
+    let examFinished = false;
+
+    // DOM elemek
+    const setupScreen = document.getElementById("setupScreen");
+    const examScreen = document.getElementById("examScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const totalBankCountEl = document.getElementById("totalBankCount");
+    const instantFeedbackCheckbox = document.getElementById("instantFeedbackCheckbox");
+    const dontSaveSeenCheckbox = document.getElementById("dontSaveSeenCheckbox");
+    const bonusDisplay = document.getElementById("bonusDisplay");
+    const bonusButtonsEl = document.getElementById("bonusButtons");
+    const thresholdNote = document.getElementById("thresholdNote");
+    const thresholdsList = document.getElementById("thresholdsList");
+    const seenInfoEl = document.getElementById("seenInfo");
+    const resetSeenBtn = document.getElementById("resetSeenBtn");
+    const startExamBtn = document.getElementById("startExamBtn");
+
+    const timerPill = document.getElementById("timerPill");
+    const modeBadge = document.getElementById("modeBadge");
+    const bonusPill = document.getElementById("bonusPill");
+    const liveScorePill = document.getElementById("liveScorePill");
+    const quitExamBtn = document.getElementById("quitExamBtn");
+    const progressBar = document.getElementById("progressBar");
+    const questionCounter = document.getElementById("questionCounter");
+    const questionText = document.getElementById("questionText");
+    const btnIgaz = document.getElementById("btnIgaz");
+    const btnHamis = document.getElementById("btnHamis");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const answeredCountEl = document.getElementById("answeredCount");
+    const examTotalCountEl = document.getElementById("examTotalCount");
+    const questionMapEl = document.getElementById("questionMap");
+
+    const timeoutNotice = document.getElementById("timeoutNotice");
+    const gradeBanner = document.getElementById("gradeBanner");
+    const gradeValue = document.getElementById("gradeValue");
+    const gradeSummary = document.getElementById("gradeSummary");
+    const gradeTime = document.getElementById("gradeTime");
+    const statCorrect = document.getElementById("statCorrect");
+    const statBonus = document.getElementById("statBonus");
+    const statTotalPts = document.getElementById("statTotalPts");
+    const statPercent = document.getElementById("statPercent");
+    const statRawPercent = document.getElementById("statRawPercent");
+    const scaleMarker = document.getElementById("scaleMarker");
+    const scaleMarkerLbl = document.getElementById("scaleMarkerLbl");
+    const newExamBtn = document.getElementById("newExamBtn");
+    const retryWrongBtn = document.getElementById("retryWrongBtn");
+    const backSetupBtn = document.getElementById("backSetupBtn");
+    const filterTabs = document.getElementById("filterTabs");
+    const reviewList = document.getElementById("reviewList");
+
+    // Kriptográfiailag erős random [0, max)
+    function secureRandomInt(max) {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        const limit = Math.floor(0x100000000 / max) * max;
+        let val;
+        do {
+          window.crypto.getRandomValues(arr);
+          val = arr[0];
+        } while (val >= limit);
+        return val % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    function shuffle(array) {
+      const copy = array.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = secureRandomInt(i + 1);
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function loadMasteredSet() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_MASTERED);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return new Set(parsed.filter(i => Number.isInteger(i) && i >= 0 && i < QUESTION_BANK.length));
+        }
+      } catch (e) {}
+      return new Set();
+    }
+
+    function saveMasteredSet(set) {
+      try {
+        localStorage.setItem(STORAGE_KEY_MASTERED, JSON.stringify(Array.from(set)));
+      } catch (e) {}
+    }
+
+    function updateSeenInfo() {
+      const noSave = dontSaveSeenCheckbox.checked;
+      const mastered = loadMasteredSet();
+      if (noSave) {
+        seenInfoEl.textContent = `Mentés kikapcsolva: nem menti a jól megválaszolt kérdéseket (teljes ${QUESTION_BANK.length} kérdésből sorsol).`;
+      } else {
+        seenInfoEl.textContent = `Eddig helyesen megválaszolt egyedi kérdések: ${mastered.size} / ${QUESTION_BANK.length} (az elrontottak nem számítanak látottnak).`;
+      }
+      resetSeenBtn.classList.toggle("hidden", mastered.size === 0);
+    }
+
+    // Mindig más 50 kérdést sorsol:
+    // - Ha a mentés engedélyezve van, előnyben részesíti a még nem helyesen megválaszolt kérdéseket (az előző vizsgát elkerülve),
+    //   majd ha kevesebb maradt, a többi (még nem az előző vizsgában volt) kérdésből tölti fel.
+    // - Ha a mentés ki van kapcsolva, a teljes bankból sorsol (az előző vizsgát akkor is elkerülve).
+    function pickRandomExamIndices(count) {
+      const n = QUESTION_BANK.length;
+      const take = Math.min(count, n);
+      const allIndices = Array.from({ length: n }, (_, i) => i);
+
+      let chosen = [];
+      if (dontSaveSeen) {
+        const notLast = shuffle(allIndices.filter(i => !lastExamIndices.has(i)));
+        const inLast = shuffle(allIndices.filter(i => lastExamIndices.has(i)));
+        chosen = notLast.concat(inLast).slice(0, take);
+      } else {
+        const mastered = loadMasteredSet();
+        const tier1 = shuffle(allIndices.filter(i => !mastered.has(i) && !lastExamIndices.has(i)));
+        const tier2 = shuffle(allIndices.filter(i => !mastered.has(i) && lastExamIndices.has(i)));
+        const tier3 = shuffle(allIndices.filter(i => mastered.has(i) && !lastExamIndices.has(i)));
+        const tier4 = shuffle(allIndices.filter(i => mastered.has(i) && lastExamIndices.has(i)));
+        chosen = shuffle(tier1.concat(tier2, tier3, tier4).slice(0, take));
+      }
+
+      lastExamIndices = new Set(chosen);
+      return chosen;
+    }
+
+    function formatMMSS(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      examStartMs = Date.now();
+      examEndMs = examStartMs + EXAM_DURATION_SEC * 1000;
+      updateTimerDisplay();
+      timerInterval = setInterval(updateTimerDisplay, 250);
+    }
+
+    function updateTimerDisplay() {
+      if (examFinished) {
+        stopTimer();
+        return;
+      }
+      const remainingMs = examEndMs - Date.now();
+      const remainingSec = Math.ceil(remainingMs / 1000);
+
+      timerPill.className = "timer-pill";
+      if (remainingSec <= 60) {
+        timerPill.classList.add("timer-danger");
+      } else if (remainingSec <= 300) {
+        timerPill.classList.add("timer-warn");
+      }
+      timerPill.textContent = `⏱ ${formatMMSS(remainingSec)}`;
+
+      if (remainingMs <= 0) {
+        stopTimer();
+        finishExam(true);
+      }
+    }
+
+    function evaluateGrade(percent) {
+      const p = percent + 1e-9;
+      if (p >= 93) return { num: 5, name: "Jeles (5)", pass: true };
+      if (p >= 86) return { num: 4, name: "Jó (4)", pass: true };
+      if (p >= 78) return { num: 3, name: "Közepes (3)", pass: true };
+      if (p >= 70) return { num: 2, name: "Elégséges (2)", pass: true };
+      return { num: 1, name: "Elégtelen (1)", pass: false };
+    }
+
+    function formatPct(val) {
+      return Number.isInteger(val) ? `${val}%` : `${val.toFixed(1).replace(".", ",")}%`;
+    }
+
+    function renderBonusButtons() {
+      bonusButtonsEl.innerHTML = "";
+      for (let i = 0; i <= 6; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bonus-btn" + (i === bonusPoints ? " active" : "");
+        btn.textContent = `+${i}`;
+        btn.addEventListener("click", () => {
+          bonusPoints = i;
+          renderBonusButtons();
+          renderThresholdSummary();
+        });
+        bonusButtonsEl.appendChild(btn);
+      }
+      bonusDisplay.textContent = `+${bonusPoints} pont`;
+    }
+
+    function renderThresholdSummary() {
+      thresholdNote.textContent = `+${bonusPoints} plusz ponttal`;
+      const levels = [
+        { pct: 70, label: "Elégséges (2)" },
+        { pct: 78, label: "Közepes (3)" },
+        { pct: 86, label: "Jó (4)" },
+        { pct: 93, label: "Jeles (5)" }
+      ];
+      thresholdsList.innerHTML = "";
+      levels.forEach(lv => {
+        const minTotalPts = Math.ceil((lv.pct / 100) * EXAM_SIZE - 1e-9);
+        const minCorrect = Math.max(0, minTotalPts - bonusPoints);
+        const div = document.createElement("div");
+        div.className = "th-item";
+        div.innerHTML = `<strong>${lv.pct}% – ${lv.label}</strong><span>min. ${minCorrect} / ${EXAM_SIZE} helyes válasz</span>`;
+        thresholdsList.appendChild(div);
+      });
+    }
+
+    function showScreen(screen) {
+      setupScreen.classList.add("hidden");
+      examScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      screen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startNewExam(customItems = null) {
+      instantFeedback = instantFeedbackCheckbox.checked;
+      dontSaveSeen = dontSaveSeenCheckbox.checked;
+      isRetryWrongMode = Array.isArray(customItems);
+      examFinished = false;
+
+      if (isRetryWrongMode) {
+        currentExam = shuffle(customItems);
+      } else {
+        const indices = pickRandomExamIndices(EXAM_SIZE);
+        currentExam = indices.map(idx => ({
+          bankIdx: idx,
+          q: QUESTION_BANK[idx][0],
+          a: QUESTION_BANK[idx][1]
+        }));
+      }
+
+      userAnswers = new Array(currentExam.length).fill(null);
+      currentIndex = 0;
+
+      modeBadge.textContent = isRetryWrongMode
+        ? "Hibás kérdések újragyakorlása"
+        : (instantFeedback ? "Azonnali visszajelzés" : "Vizsgamód");
+      bonusPill.textContent = isRetryWrongMode ? "Plusz pont nem számít bele" : `+${bonusPoints} plusz pont`;
+      liveScorePill.classList.toggle("hidden", !instantFeedback);
+      examTotalCountEl.textContent = String(currentExam.length);
+
+      buildQuestionMap();
+      renderQuestion();
+      showScreen(examScreen);
+      startTimer();
+    }
+
+    function buildQuestionMap() {
+      questionMapEl.innerHTML = "";
+      currentExam.forEach((_, idx) => {
+        const dot = document.createElement("div");
+        dot.className = "q-dot";
+        dot.textContent = String(idx + 1);
+        questionMapEl.appendChild(dot);
+      });
+    }
+
+    function updateQuestionMap() {
+      const dots = questionMapEl.children;
+      let answered = 0;
+      let correctSoFar = 0;
+
+      for (let i = 0; i < currentExam.length; i++) {
+        const dot = dots[i];
+        dot.className = "q-dot";
+        const ans = userAnswers[i];
+        if (ans !== null) {
+          answered++;
+          if (ans === currentExam[i].a) correctSoFar++;
+          if (instantFeedback) {
+            dot.classList.add(ans === currentExam[i].a ? "dot-ok" : "dot-bad");
+          } else {
+            dot.classList.add("answered");
+          }
+        }
+        if (i === currentIndex) {
+          dot.classList.add("current");
+        }
+      }
+
+      answeredCountEl.textContent = String(answered);
+      progressBar.style.width = `${(answered / currentExam.length) * 100}%`;
+      if (instantFeedback) {
+        liveScorePill.textContent = `Helyes: ${correctSoFar} / ${answered}`;
+      }
+    }
+
+    function renderQuestion() {
+      const item = currentExam[currentIndex];
+      const chosen = userAnswers[currentIndex];
+      const total = currentExam.length;
+
+      questionCounter.textContent = `${currentIndex + 1} / ${total}. kérdés`;
+      questionText.textContent = item.q;
+
+      [btnIgaz, btnHamis].forEach(b => {
+        b.className = "ans-btn";
+        b.disabled = false;
+      });
+      feedbackBox.className = "feedback-box hidden";
+      feedbackBox.textContent = "";
+
+      if (chosen !== null) {
+        if (instantFeedback) {
+          const isRight = chosen === item.a;
+          const chosenBtn = chosen === "Igaz" ? btnIgaz : btnHamis;
+          const rightBtn = item.a === "Igaz" ? btnIgaz : btnHamis;
+          btnIgaz.disabled = true;
+          btnHamis.disabled = true;
+
+          if (isRight) {
+            chosenBtn.classList.add("correct");
+            feedbackBox.className = "feedback-box ok";
+            feedbackBox.textContent = `Helyes válasz! (${item.a})`;
+          } else {
+            chosenBtn.classList.add("wrong");
+            rightBtn.classList.add("correct");
+            feedbackBox.className = "feedback-box bad";
+            feedbackBox.textContent = `Hibás! A helyes válasz: ${item.a}`;
+          }
+        } else {
+          const chosenBtn = chosen === "Igaz" ? btnIgaz : btnHamis;
+          chosenBtn.classList.add("selected");
+        }
+      }
+
+      const isLast = currentIndex === total - 1;
+      nextBtn.classList.toggle("hidden", isLast);
+      finishBtn.classList.toggle("hidden", !isLast);
+      nextBtn.disabled = chosen === null;
+      finishBtn.disabled = chosen === null;
+
+      updateQuestionMap();
+    }
+
+    function selectAnswer(value) {
+      if (examFinished) return;
+      if (instantFeedback && userAnswers[currentIndex] !== null) {
+        return; // azonnali visszajelzésnél válaszadás után már zárolt
+      }
+      userAnswers[currentIndex] = value;
+      renderQuestion();
+    }
+
+    function goNext() {
+      if (examFinished) return;
+      if (userAnswers[currentIndex] === null) return;
+      if (currentIndex < currentExam.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishExam(false);
+      }
+    }
+
+    function finishExam(isTimeout = false) {
+      if (examFinished) return;
+      examFinished = true;
+      stopTimer();
+
+      const elapsedSec = Math.min(EXAM_DURATION_SEC, Math.round((Date.now() - examStartMs) / 1000));
+      const total = currentExam.length;
+      let correct = 0;
+      const wrongItems = [];
+      const correctBankIndices = [];
+
+      for (let i = 0; i < total; i++) {
+        if (userAnswers[i] === currentExam[i].a) {
+          correct++;
+          if (typeof currentExam[i].bankIdx === "number") {
+            correctBankIndices.push(currentExam[i].bankIdx);
+          }
+        } else {
+          wrongItems.push(currentExam[i]);
+        }
+      }
+
+      // Csak a helyesen megválaszolt kérdéseket mentjük, és csak ha nincs tiltva a mentés
+      if (!dontSaveSeen && correctBankIndices.length > 0) {
+        const mastered = loadMasteredSet();
+        correctBankIndices.forEach(idx => mastered.add(idx));
+        saveMasteredSet(mastered);
+      }
+
+      const appliedBonus = isRetryWrongMode ? 0 : bonusPoints;
+      const totalPts = correct + appliedBonus;
+      const rawPct = (correct / total) * 100;
+      const finalPct = (totalPts / total) * 100;
+      const cappedPct = Math.min(100, finalPct);
+      const grade = evaluateGrade(finalPct);
+
+      timeoutNotice.classList.toggle("hidden", !isTimeout);
+      gradeBanner.className = "grade-banner " + (grade.pass ? "grade-pass" : "grade-fail");
+      gradeValue.textContent = grade.name;
+
+      if (isRetryWrongMode) {
+        gradeSummary.textContent = `${correct} / ${total} helyes (${formatPct(rawPct)})`;
+      } else {
+        gradeSummary.textContent = `${correct} helyes + ${appliedBonus} plusz pont = ${totalPts} / ${total} pont (${formatPct(finalPct)})`;
+      }
+
+      gradeTime.textContent = `Felhasznált idő: ${formatMMSS(elapsedSec)} / ${formatMMSS(EXAM_DURATION_SEC)}`;
+
+      statCorrect.textContent = `${correct} / ${total}`;
+      statBonus.textContent = isRetryWrongMode ? "–" : `+${appliedBonus}`;
+      statTotalPts.textContent = `${totalPts} / ${total}`;
+      statPercent.textContent = formatPct(finalPct);
+      statRawPercent.textContent = formatPct(rawPct);
+
+      scaleMarker.style.left = `${Math.max(0, Math.min(100, cappedPct))}%`;
+      scaleMarkerLbl.textContent = formatPct(finalPct);
+
+      if (wrongItems.length > 0) {
+        retryWrongBtn.classList.remove("hidden");
+        retryWrongBtn.textContent = `Hibás kérdések újragyakorlása (${wrongItems.length} db)`;
+        retryWrongBtn.onclick = () => startNewExam(wrongItems);
+      } else {
+        retryWrongBtn.classList.add("hidden");
+      }
+
+      currentReviewFilter = "all";
+      Array.from(filterTabs.children).forEach(t => {
+        t.classList.toggle("active", t.dataset.filter === "all");
+      });
+      renderReviewList();
+      updateSeenInfo();
+      showScreen(resultScreen);
+    }
+
+    function renderReviewList() {
+      reviewList.innerHTML = "";
+      let shown = 0;
+
+      currentExam.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        const isRight = ans === item.a;
+
+        if (currentReviewFilter === "wrong" && isRight) return;
+        if (currentReviewFilter === "correct" && !isRight) return;
+
+        shown++;
+        const div = document.createElement("div");
+        div.className = "review-item " + (isRight ? "rev-ok" : "rev-bad");
+
+        const qEl = document.createElement("div");
+        qEl.className = "rev-q";
+        qEl.textContent = `${idx + 1}. ${item.q}`;
+
+        const meta = document.createElement("div");
+        meta.className = "rev-meta";
+        const yourSpan = document.createElement("span");
+        yourSpan.innerHTML = `Te válaszod: <span class="${isRight ? "tag-ok" : "tag-bad"}">${ans ?? "Nem válaszoltál"}</span>`;
+
+        const rightSpan = document.createElement("span");
+        rightSpan.innerHTML = `Helyes válasz: <span class="tag-ok">${item.a}</span>`;
+
+        meta.appendChild(yourSpan);
+        meta.appendChild(rightSpan);
+        div.appendChild(qEl);
+        div.appendChild(meta);
+        reviewList.appendChild(div);
+      });
+
+      if (shown === 0) {
+        const empty = document.createElement("div");
+        empty.className = "setting-box";
+        empty.style.textAlign = "center";
+        empty.style.color = "var(--muted)";
+        empty.textContent = currentReviewFilter === "wrong"
+          ? "Gratulálok, nem volt hibás válaszod!"
+          : "Nincs megjeleníthető kérdés ebben a szűrőben.";
+        reviewList.appendChild(empty);
+      }
+    }
+
+    // Eseménykezelők
+    dontSaveSeenCheckbox.addEventListener("change", updateSeenInfo);
+    startExamBtn.addEventListener("click", () => startNewExam());
+    newExamBtn.addEventListener("click", () => startNewExam());
+    backSetupBtn.addEventListener("click", () => {
+      stopTimer();
+      updateSeenInfo();
+      showScreen(setupScreen);
+    });
+    quitExamBtn.addEventListener("click", () => {
+      if (confirm("Biztosan kilépsz a folyamatban lévő vizsgából?")) {
+        examFinished = true;
+        stopTimer();
+        updateSeenInfo();
+        showScreen(setupScreen);
+      }
+    });
+    resetSeenBtn.addEventListener("click", () => {
+      saveMasteredSet(new Set());
+      lastExamIndices = new Set();
+      updateSeenInfo();
+    });
+
+    btnIgaz.addEventListener("click", () => selectAnswer("Igaz"));
+    btnHamis.addEventListener("click", () => selectAnswer("Hamis"));
+    nextBtn.addEventListener("click", goNext);
+    finishBtn.addEventListener("click", () => finishExam(false));
+
+    filterTabs.addEventListener("click", (e) => {
+      const tab = e.target.closest(".filter-tab");
+      if (!tab) return;
+      currentReviewFilter = tab.dataset.filter;
+      Array.from(filterTabs.children).forEach(t => t.classList.toggle("active", t === tab));
+      renderReviewList();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (examScreen.classList.contains("hidden") || examFinished) return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+
+      const key = e.key.toLowerCase();
+      if (key === "i" || key === "1") {
+        e.preventDefault();
+        selectAnswer("Igaz");
+      } else if (key === "h" || key === "2") {
+        e.preventDefault();
+        selectAnswer("Hamis");
+      } else if (key === "enter" || key === " " || key === "arrowright") {
+        if (userAnswers[currentIndex] !== null) {
+          e.preventDefault();
+          goNext();
+        }
+      }
+    });
+
+    // Inicializálás
+    totalBankCountEl.textContent = String(QUESTION_BANK.length);
+    renderBonusButtons();
+    renderThresholdSummary();
+    updateSeenInfo();
+  </script>
+</body>
+</html>
